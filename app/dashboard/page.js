@@ -290,8 +290,8 @@ export default function DashboardPage() {
           justifyContent: "center",
           alignItems: "center",
           minHeight: "100vh",
-          backgroundColor: "#F5F7FA",
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
+          backgroundColor: "#F2EFE8",
+          fontFamily: "'Space Grotesk', sans-serif",
         }}
       >
         <div style={{ textAlign: "center", padding: "40px" }}>
@@ -299,15 +299,15 @@ export default function DashboardPage() {
             style={{
               width: "40px",
               height: "40px",
-              border: "3px solid #E2E8F0",
-              borderTopColor: "#F97316",
+              border: "3px solid #DDD8CE",
+              borderTopColor: "#FF5A1F",
               borderRadius: "50%",
               animation: "spin 0.8s linear infinite",
               margin: "0 auto 16px",
             }}
           />
           <style>{`@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}</style>
-          <p style={{ color: "#64748B", fontSize: "13px", fontWeight: "600", fontFamily: "monospace" }}>
+          <p style={{ color: "#5B616E", fontSize: "13px", fontWeight: "600", fontFamily: "'JetBrains Mono', monospace" }}>
             LOADING ENTERPRISE IoT CONSOLE...
           </p>
         </div>
@@ -338,7 +338,7 @@ export default function DashboardPage() {
             style={{
               backgroundColor: "#FEF2F2",
               border: "1px solid #FECACA",
-              borderRadius: "12px",
+              borderRadius: "4px",
               padding: "14px 18px",
               display: "flex",
               alignItems: "center",
@@ -360,7 +360,7 @@ export default function DashboardPage() {
             style={{
               backgroundColor: "#FEF2F2",
               border: "1px solid #FECACA",
-              borderRadius: "12px",
+              borderRadius: "4px",
               padding: "14px 18px",
               color: "#991B1B",
               fontSize: "13px",
@@ -380,7 +380,7 @@ export default function DashboardPage() {
             style={{
               backgroundColor: "#ECFDF5",
               border: "1px solid #A7F3D0",
-              borderRadius: "12px",
+              borderRadius: "4px",
               padding: "14px 18px",
               color: "#065F46",
               fontSize: "13px",
@@ -388,7 +388,7 @@ export default function DashboardPage() {
               display: "flex",
               alignItems: "center",
               gap: "10px",
-              boxShadow: "0 2px 6px rgba(5, 150, 105, 0.08)",
+              boxShadow: "none",
             }}
           >
             <CheckCircle2 size={16} color="#059669" />
@@ -400,16 +400,16 @@ export default function DashboardPage() {
         {pinnedDashboard?.id && (
           <div
             style={{
-              backgroundColor: "#FFF7ED",
-              border: "1px solid #FFEDD5",
-              borderRadius: "12px",
+              backgroundColor: "rgba(255, 90, 31, 0.12)",
+              border: "1px solid rgba(255, 90, 31, 0.30)",
+              borderRadius: "4px",
               padding: "16px 22px",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
               flexWrap: "wrap",
               gap: "14px",
-              boxShadow: "0 2px 8px rgba(249, 115, 22, 0.06)",
+              boxShadow: "none",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
@@ -417,23 +417,23 @@ export default function DashboardPage() {
                 style={{
                   width: "40px",
                   height: "40px",
-                  borderRadius: "10px",
-                  backgroundColor: "#EA580C",
-                  color: "#FFFFFF",
+                  borderRadius: "4px",
+                  backgroundColor: "#FF5A1F",
+                  color: "#FBFAF6",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  boxShadow: "0 2px 8px rgba(234, 88, 12, 0.25)",
+                  boxShadow: "none",
                 }}
               >
-                <Pin size={18} color="#FFFFFF" />
+                <Pin size={18} color="#FBFAF6" />
               </div>
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                   <span style={{ fontSize: "14px", fontWeight: "800", color: "#9A3412" }}>
                     Default Login Dashboard:
                   </span>
-                  <span style={{ fontSize: "14px", fontWeight: "700", color: "#0F172A" }}>
+                  <span style={{ fontSize: "14px", fontWeight: "700", color: "#16181D" }}>
                     {pinnedDashboard.name || "Telemetry Dashboard"}
                   </span>
                 </div>
@@ -451,13 +451,13 @@ export default function DashboardPage() {
                   alignItems: "center",
                   gap: "6px",
                   padding: "8px 16px",
-                  borderRadius: "6px",
-                  backgroundColor: "#EA580C",
-                  color: "#FFFFFF",
+                  borderRadius: "4px",
+                  backgroundColor: "#FF5A1F",
+                  color: "#FBFAF6",
                   fontSize: "12.5px",
                   fontWeight: "700",
                   textDecoration: "none",
-                  boxShadow: "0 2px 6px rgba(234, 88, 12, 0.25)",
+                  boxShadow: "none",
                 }}
               >
                 <span>Launch Pinned View</span>
@@ -469,8 +469,8 @@ export default function DashboardPage() {
                 disabled={pinLoadingId === pinnedDashboard.id}
                 style={{
                   padding: "8px 14px",
-                  borderRadius: "6px",
-                  backgroundColor: "#FFFFFF",
+                  borderRadius: "4px",
+                  backgroundColor: "#FBFAF6",
                   border: "1px solid #FDBA74",
                   color: "#9A3412",
                   fontSize: "12.5px",
@@ -485,21 +485,21 @@ export default function DashboardPage() {
         )}
 
         {/* ──────────────────────────────────────────────────────────
-            PAGE HEADER: Operational Context Banner (#FFFFFF, border #E2E8F0)
+            PAGE HEADER: Operational Context Banner (#FBFAF6, border #DDD8CE)
             ────────────────────────────────────────────────────────── */}
         <section
           style={{
-            backgroundColor: "#FFFFFF",
-            border: "1px solid #E2E8F0",
-            borderLeft: "4px solid #F97316",
-            borderRadius: "12px",
+            backgroundColor: "#FBFAF6",
+            border: "1px solid #DDD8CE",
+            borderLeft: "4px solid #FF5A1F",
+            borderRadius: "4px",
             padding: "20px 24px",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
             flexWrap: "wrap",
             gap: "20px",
-            boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+            boxShadow: "none",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
@@ -507,13 +507,13 @@ export default function DashboardPage() {
               style={{
                 width: "44px",
                 height: "44px",
-                borderRadius: "8px",
-                backgroundColor: "#FFF7ED",
-                border: "1px solid #FFEDD5",
+                borderRadius: "4px",
+                backgroundColor: "rgba(255, 90, 31, 0.12)",
+                border: "1px solid rgba(255, 90, 31, 0.30)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#EA580C",
+                color: "#FF5A1F",
                 flexShrink: 0,
               }}
             >
@@ -522,7 +522,7 @@ export default function DashboardPage() {
 
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", marginBottom: "4px" }}>
-                <h1 style={{ fontSize: "22px", fontWeight: "800", color: "#0F172A", margin: 0, letterSpacing: "-0.02em" }}>
+                <h1 style={{ fontSize: "22px", fontWeight: "800", color: "#16181D", margin: 0, letterSpacing: "-0.02em" }}>
                   {currentWsName.charAt(0).toUpperCase() + currentWsName.slice(1)} Operations
                 </h1>
 
@@ -530,18 +530,18 @@ export default function DashboardPage() {
                   style={{
                     fontSize: "11px",
                     fontWeight: "700",
-                    fontFamily: "monospace",
+                    fontFamily: "'JetBrains Mono', monospace",
                     padding: "3px 10px",
                     borderRadius: "9999px",
-                    backgroundColor: "#FFF7ED",
-                    color: "#EA580C",
-                    border: "1px solid #FFEDD5",
+                    backgroundColor: "rgba(255, 90, 31, 0.12)",
+                    color: "#FF5A1F",
+                    border: "1px solid rgba(255, 90, 31, 0.30)",
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "6px",
                   }}
                 >
-                  <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#F97316" }} />
+                  <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#FF5A1F" }} />
                   TENANT: {wsId}
                 </span>
 
@@ -564,7 +564,7 @@ export default function DashboardPage() {
                 </span>
               </div>
 
-              <p style={{ fontSize: "13.5px", color: "#64748B", margin: 0, lineHeight: "1.5", maxWidth: "700px" }}>
+              <p style={{ fontSize: "13.5px", color: "#5B616E", margin: 0, lineHeight: "1.5", maxWidth: "700px" }}>
                 Live telemetry monitoring, MQTT gateway routing, and industrial hardware control.
               </p>
             </div>
@@ -587,10 +587,10 @@ export default function DashboardPage() {
                 alignItems: "center",
                 gap: "6px",
                 padding: "8px 14px",
-                borderRadius: "6px",
-                backgroundColor: "#F8FAFC",
-                border: "1px solid #E2E8F0",
-                color: "#334155",
+                borderRadius: "4px",
+                backgroundColor: "#EFECE4",
+                border: "1px solid #DDD8CE",
+                color: "#16181D",
                 fontSize: "12px",
                 fontWeight: "600",
                 cursor: "pointer",
@@ -610,13 +610,13 @@ export default function DashboardPage() {
                 alignItems: "center",
                 gap: "6px",
                 padding: "8px 16px",
-                borderRadius: "6px",
-                backgroundColor: "#F97316",
-                color: "#FFFFFF",
+                borderRadius: "4px",
+                backgroundColor: "#FF5A1F",
+                color: "#FBFAF6",
                 fontSize: "12px",
                 fontWeight: "700",
                 textDecoration: "none",
-                boxShadow: "0 2px 8px rgba(249, 115, 22, 0.35)",
+                boxShadow: "none",
               }}
             >
               <Zap size={14} />
@@ -626,39 +626,39 @@ export default function DashboardPage() {
         </section>
 
         {/* ──────────────────────────────────────────────────────────
-            OPERATIONAL KPI METRICS STRIP (#FFFFFF cards, #E2E8F0 borders)
+            OPERATIONAL KPI METRICS STRIP (#FBFAF6 cards, #DDD8CE borders)
             ────────────────────────────────────────────────────────── */}
         <section
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
             gap: "16px",
           }}
         >
           <div
             style={{
-              backgroundColor: "#FFFFFF",
-              border: "1px solid #E2E8F0",
-              borderRadius: "12px",
+              backgroundColor: "#FBFAF6",
+              border: "1px solid #DDD8CE",
+              borderRadius: "4px",
               padding: "20px 24px",
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+              boxShadow: "none",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-              <span style={{ fontSize: "11.5px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.06em", color: "#64748B" }}>
+              <span style={{ fontSize: "11.5px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.06em", color: "#5B616E" }}>
                 Fleet Online
               </span>
               <Cpu size={15} color="#10B981" />
             </div>
-            <div style={{ fontSize: "26px", fontWeight: "800", color: "#0F172A", fontFamily: "monospace" }}>
+            <div style={{ fontSize: "26px", fontWeight: "800", color: "#16181D", fontFamily: "'JetBrains Mono', monospace" }}>
               {devices.length > 0 ? (
-                <>{devices.filter((d) => d.status === "online").length} <span style={{ fontSize: "13px", color: "#64748B", fontWeight: "500" }}>/ {devices.length} Node{devices.length === 1 ? "" : "s"}</span></>
+                <>{devices.filter((d) => d.status === "online").length} <span style={{ fontSize: "13px", color: "#5B616E", fontWeight: "500" }}>/ {devices.length} Node{devices.length === 1 ? "" : "s"}</span></>
               ) : (
-                <span style={{ fontSize: "20px", color: "#94A3B8" }}>0 Nodes</span>
+                <span style={{ fontSize: "20px", color: "#787E8C" }}>0 Nodes</span>
               )}
             </div>
-            <div style={{ fontSize: "11.5px", color: devices.some((d) => d.status === "online") ? "#059669" : "#64748B", marginTop: "4px", display: "flex", alignItems: "center", gap: "4px" }}>
-              {devices.some((d) => d.status === "online") ? <CheckCircle2 size={12} /> : <AlertTriangle size={12} color="#94A3B8" />}
+            <div style={{ fontSize: "11.5px", color: devices.some((d) => d.status === "online") ? "#059669" : "#5B616E", marginTop: "4px", display: "flex", alignItems: "center", gap: "4px" }}>
+              {devices.some((d) => d.status === "online") ? <CheckCircle2 size={12} /> : <AlertTriangle size={12} color="#787E8C" />}
               <span>
                 {devices.length === 0
                   ? "No hardware nodes registered"
@@ -671,69 +671,69 @@ export default function DashboardPage() {
 
           <div
             style={{
-              backgroundColor: "#FFFFFF",
-              border: "1px solid #E2E8F0",
-              borderRadius: "12px",
+              backgroundColor: "#FBFAF6",
+              border: "1px solid #DDD8CE",
+              borderRadius: "4px",
               padding: "20px 24px",
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+              boxShadow: "none",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-              <span style={{ fontSize: "11.5px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.06em", color: "#64748B" }}>
+              <span style={{ fontSize: "11.5px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.06em", color: "#5B616E" }}>
                 Telemetry Ingest
               </span>
-              <Activity size={15} color="#F97316" />
+              <Activity size={15} color="#FF5A1F" />
             </div>
-            <div style={{ fontSize: "26px", fontWeight: "800", color: "#0F172A", fontFamily: "monospace" }}>
+            <div style={{ fontSize: "26px", fontWeight: "800", color: "#16181D", fontFamily: "'JetBrains Mono', monospace" }}>
               {streamCount}
             </div>
-            <div style={{ fontSize: "11.5px", color: "#64748B", marginTop: "4px" }}>
+            <div style={{ fontSize: "11.5px", color: "#5B616E", marginTop: "4px" }}>
               Sub-50ms Fastify WS stream
             </div>
           </div>
 
           <div
             style={{
-              backgroundColor: "#FFFFFF",
-              border: "1px solid #E2E8F0",
-              borderRadius: "12px",
+              backgroundColor: "#FBFAF6",
+              border: "1px solid #DDD8CE",
+              borderRadius: "4px",
               padding: "20px 24px",
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+              boxShadow: "none",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-              <span style={{ fontSize: "11.5px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.06em", color: "#64748B" }}>
+              <span style={{ fontSize: "11.5px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.06em", color: "#5B616E" }}>
                 Active Dashboards
               </span>
               <Layers size={15} color="#0284C7" />
             </div>
-            <div style={{ fontSize: "26px", fontWeight: "800", color: "#0F172A", fontFamily: "monospace" }}>
+            <div style={{ fontSize: "26px", fontWeight: "800", color: "#16181D", fontFamily: "'JetBrains Mono', monospace" }}>
               {dashboards.length}
             </div>
-            <div style={{ fontSize: "11.5px", color: "#64748B", marginTop: "4px" }}>
+            <div style={{ fontSize: "11.5px", color: "#5B616E", marginTop: "4px" }}>
               Configured telemetry views
             </div>
           </div>
 
           <div
             style={{
-              backgroundColor: "#FFFFFF",
-              border: "1px solid #E2E8F0",
-              borderRadius: "12px",
+              backgroundColor: "#FBFAF6",
+              border: "1px solid #DDD8CE",
+              borderRadius: "4px",
               padding: "20px 24px",
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+              boxShadow: "none",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-              <span style={{ fontSize: "11.5px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.06em", color: "#64748B" }}>
+              <span style={{ fontSize: "11.5px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.06em", color: "#5B616E" }}>
                 Access Clearance
               </span>
               <ShieldCheck size={15} color="#7E22CE" />
             </div>
-            <div style={{ fontSize: "26px", fontWeight: "800", color: "#0F172A", fontFamily: "monospace" }}>
+            <div style={{ fontSize: "26px", fontWeight: "800", color: "#16181D", fontFamily: "'JetBrains Mono', monospace" }}>
               {user?.role || "Operator"}
             </div>
-            <div style={{ fontSize: "11.5px", color: "#64748B", marginTop: "4px" }}>
+            <div style={{ fontSize: "11.5px", color: "#5B616E", marginTop: "4px" }}>
               Workspace permissions verified
             </div>
           </div>
@@ -762,10 +762,10 @@ export default function DashboardPage() {
             ────────────────────────────────────────────────────────── */}
         <section
           style={{
-            backgroundColor: "#FFFFFF",
-            border: "1px solid #E2E8F0",
-            borderRadius: "12px",
-            boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+            backgroundColor: "#FBFAF6",
+            border: "1px solid #DDD8CE",
+            borderRadius: "4px",
+            boxShadow: "none",
             overflow: "hidden",
           }}
         >
@@ -773,29 +773,29 @@ export default function DashboardPage() {
           <div
             style={{
               padding: "16px 24px",
-              borderBottom: "1px solid #E2E8F0",
+              borderBottom: "1px solid #DDD8CE",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
               flexWrap: "wrap",
               gap: "12px",
-              backgroundColor: "#FFFFFF",
+              backgroundColor: "#FBFAF6",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <span style={{ fontSize: "15px", fontWeight: "700", color: "#0F172A" }}>
+              <span style={{ fontSize: "15px", fontWeight: "700", color: "#16181D" }}>
                 Telemetry Dashboards
               </span>
               <span
                 style={{
                   fontSize: "11px",
                   fontWeight: "700",
-                  fontFamily: "monospace",
+                  fontFamily: "'JetBrains Mono', monospace",
                   padding: "2px 8px",
                   borderRadius: "9999px",
-                  backgroundColor: "#F1F5F9",
-                  color: "#64748B",
-                  border: "1px solid #E2E8F0",
+                  backgroundColor: "#EFECE4",
+                  color: "#5B616E",
+                  border: "1px solid #DDD8CE",
                 }}
               >
                 {filteredDashboards.length}
@@ -807,7 +807,7 @@ export default function DashboardPage() {
               <div style={{ position: "relative" }}>
                 <Search
                   size={14}
-                  color="#64748B"
+                  color="#5B616E"
                   style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)" }}
                 />
                 <input
@@ -816,11 +816,11 @@ export default function DashboardPage() {
                   value={filterQuery}
                   onChange={(e) => setFilterQuery(e.target.value)}
                   style={{
-                    backgroundColor: "#F8FAFC",
-                    border: "1px solid #CBD5E1",
-                    borderRadius: "6px",
+                    backgroundColor: "#EFECE4",
+                    border: "1px solid #C8C2B6",
+                    borderRadius: "4px",
                     padding: "7px 12px 7px 32px",
-                    color: "#0F172A",
+                    color: "#16181D",
                     fontSize: "12px",
                     outline: "none",
                     width: "200px",
@@ -833,9 +833,9 @@ export default function DashboardPage() {
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  backgroundColor: "#F1F5F9",
-                  border: "1px solid #E2E8F0",
-                  borderRadius: "6px",
+                  backgroundColor: "#EFECE4",
+                  border: "1px solid #DDD8CE",
+                  borderRadius: "4px",
                   padding: "2px",
                 }}
               >
@@ -846,8 +846,8 @@ export default function DashboardPage() {
                     padding: "4px 8px",
                     borderRadius: "4px",
                     border: "none",
-                    backgroundColor: viewMode === "grid" ? "#FFFFFF" : "transparent",
-                    color: viewMode === "grid" ? "#0F172A" : "#64748B",
+                    backgroundColor: viewMode === "grid" ? "#FBFAF6" : "transparent",
+                    color: viewMode === "grid" ? "#16181D" : "#5B616E",
                     boxShadow: viewMode === "grid" ? "0 1px 3px rgba(15, 23, 42, 0.08)" : "none",
                     cursor: "pointer",
                     display: "flex",
@@ -864,8 +864,8 @@ export default function DashboardPage() {
                     padding: "4px 8px",
                     borderRadius: "4px",
                     border: "none",
-                    backgroundColor: viewMode === "table" ? "#FFFFFF" : "transparent",
-                    color: viewMode === "table" ? "#0F172A" : "#64748B",
+                    backgroundColor: viewMode === "table" ? "#FBFAF6" : "transparent",
+                    color: viewMode === "table" ? "#16181D" : "#5B616E",
                     boxShadow: viewMode === "table" ? "0 1px 3px rgba(15, 23, 42, 0.08)" : "none",
                     cursor: "pointer",
                     display: "flex",
@@ -886,22 +886,22 @@ export default function DashboardPage() {
                 style={{
                   width: "28px",
                   height: "28px",
-                  border: "2px solid #E2E8F0",
-                  borderTopColor: "#F97316",
+                  border: "2px solid #DDD8CE",
+                  borderTopColor: "#FF5A1F",
                   borderRadius: "50%",
                   animation: "spin 0.8s linear infinite",
                   margin: "0 auto 12px",
                 }}
               />
-              <div style={{ fontSize: "13px", color: "#64748B" }}>Loading dashboards...</div>
+              <div style={{ fontSize: "13px", color: "#5B616E" }}>Loading dashboards...</div>
             </div>
           ) : filteredDashboards.length === 0 ? (
             <div style={{ padding: "50px 24px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
-              <Layers size={36} color="#CBD5E1" style={{ marginBottom: "12px" }} />
-              <div style={{ fontSize: "15px", fontWeight: "700", color: "#0F172A", marginBottom: "4px" }}>
+              <Layers size={36} color="#C8C2B6" style={{ marginBottom: "12px" }} />
+              <div style={{ fontSize: "15px", fontWeight: "700", color: "#16181D", marginBottom: "4px" }}>
                 {filterQuery ? "No matching dashboards" : "No Dashboards Configured"}
               </div>
-              <p style={{ fontSize: "13px", color: "#64748B", maxWidth: "420px", lineHeight: "1.5", margin: "0 auto 16px" }}>
+              <p style={{ fontSize: "13px", color: "#5B616E", maxWidth: "420px", lineHeight: "1.5", margin: "0 auto 16px" }}>
                 {filterQuery
                   ? "Try adjusting your search criteria."
                   : "Your workspace has not configured any dashboards yet. Create telemetry visualizers and actuators in the Admin Console."}
@@ -915,9 +915,9 @@ export default function DashboardPage() {
                   alignItems: "center",
                   gap: "6px",
                   padding: "8px 18px",
-                  borderRadius: "6px",
-                  backgroundColor: "#F97316",
-                  color: "#FFFFFF",
+                  borderRadius: "4px",
+                  backgroundColor: "#FF5A1F",
+                  color: "#FBFAF6",
                   fontSize: "12px",
                   fontWeight: "700",
                   textDecoration: "none",
@@ -927,14 +927,14 @@ export default function DashboardPage() {
               </a>
             </div>
           ) : viewMode === "grid" ? (
-            /* GRID VIEW (#FFFFFF cards with #E2E8F0 borders) */
+            /* GRID VIEW (#FBFAF6 cards with #DDD8CE borders) */
             <div
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))",
                 gap: "16px",
                 padding: "20px 24px",
-                backgroundColor: "#F8FAFC",
+                backgroundColor: "#EFECE4",
               }}
             >
               {filteredDashboards.map((dash) => {
@@ -947,9 +947,9 @@ export default function DashboardPage() {
                   <div
                     key={dashId}
                     style={{
-                      backgroundColor: "#FFFFFF",
-                      border: isPinned ? "2px solid #F97316" : "1px solid #E2E8F0",
-                      borderRadius: "12px",
+                      backgroundColor: "#FBFAF6",
+                      border: isPinned ? "2px solid #FF5A1F" : "1px solid #DDD8CE",
+                      borderRadius: "4px",
                       padding: "20px 22px",
                       display: "flex",
                       flexDirection: "column",
@@ -968,13 +968,13 @@ export default function DashboardPage() {
                             style={{
                               width: "36px",
                               height: "36px",
-                              borderRadius: "8px",
-                              backgroundColor: isPinned ? "#EA580C" : "#FFF7ED",
-                              border: `1px solid ${isPinned ? "#EA580C" : "#FFEDD5"}`,
+                              borderRadius: "4px",
+                              backgroundColor: isPinned ? "#FF5A1F" : "rgba(255, 90, 31, 0.12)",
+                              border: `1px solid ${isPinned ? "#FF5A1F" : "rgba(255, 90, 31, 0.30)"}`,
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              color: isPinned ? "#FFFFFF" : "#EA580C",
+                              color: isPinned ? "#FBFAF6" : "#FF5A1F",
                             }}
                           >
                             <Activity size={18} />
@@ -984,9 +984,9 @@ export default function DashboardPage() {
                               style={{
                                 fontSize: "11px",
                                 fontWeight: "700",
-                                color: "#EA580C",
-                                backgroundColor: "#FFF7ED",
-                                border: "1px solid #FFEDD5",
+                                color: "#FF5A1F",
+                                backgroundColor: "rgba(255, 90, 31, 0.12)",
+                                border: "1px solid rgba(255, 90, 31, 0.30)",
                                 borderRadius: "9999px",
                                 padding: "2px 8px",
                                 display: "inline-flex",
@@ -994,7 +994,7 @@ export default function DashboardPage() {
                                 gap: "4px",
                               }}
                             >
-                              <Pin size={10} color="#EA580C" /> Pinned Default
+                              <Pin size={10} color="#FF5A1F" /> Pinned Default
                             </span>
                           )}
                         </div>
@@ -1004,12 +1004,12 @@ export default function DashboardPage() {
                             style={{
                               fontSize: "11px",
                               fontWeight: "600",
-                              fontFamily: "monospace",
+                              fontFamily: "'JetBrains Mono', monospace",
                               padding: "2px 8px",
                               borderRadius: "4px",
-                              backgroundColor: "#F1F5F9",
-                              color: "#64748B",
-                              border: "1px solid #E2E8F0",
+                              backgroundColor: "#EFECE4",
+                              color: "#5B616E",
+                              border: "1px solid #DDD8CE",
                             }}
                           >
                             {widgetCount} Widgets
@@ -1025,19 +1025,19 @@ export default function DashboardPage() {
                             disabled={isPinLoading}
                             title={isPinned ? "Unpin (Currently opens automatically on login)" : "Pin as default landing page on login"}
                             style={{
-                              backgroundColor: isPinned ? "#FFF7ED" : "#F8FAFC",
-                              border: `1px solid ${isPinned ? "#FDBA74" : "#E2E8F0"}`,
-                              borderRadius: "6px",
+                              backgroundColor: isPinned ? "rgba(255, 90, 31, 0.12)" : "#EFECE4",
+                              border: `1px solid ${isPinned ? "#FDBA74" : "#DDD8CE"}`,
+                              borderRadius: "4px",
                               padding: "5px 8px",
                               cursor: "pointer",
                               display: "inline-flex",
                               alignItems: "center",
                               gap: "4px",
-                              color: isPinned ? "#EA580C" : "#64748B",
+                              color: isPinned ? "#FF5A1F" : "#5B616E",
                               transition: "all 0.15s ease",
                             }}
                           >
-                            <Pin size={13} color={isPinned ? "#EA580C" : "#64748B"} />
+                            <Pin size={13} color={isPinned ? "#FF5A1F" : "#5B616E"} />
                             <span style={{ fontSize: "11px", fontWeight: "600" }}>
                               {isPinLoading ? "..." : isPinned ? "Pinned" : "Pin"}
                             </span>
@@ -1045,10 +1045,10 @@ export default function DashboardPage() {
                         </div>
                       </div>
 
-                      <h4 style={{ fontSize: "15px", fontWeight: "700", color: "#0F172A", margin: "0 0 4px 0" }}>
+                      <h4 style={{ fontSize: "15px", fontWeight: "700", color: "#16181D", margin: "0 0 4px 0" }}>
                         {dash.name || "Telemetry Dashboard"}
                       </h4>
-                      <p style={{ fontSize: "12.5px", color: "#64748B", lineHeight: "1.5", margin: 0 }}>
+                      <p style={{ fontSize: "12.5px", color: "#5B616E", lineHeight: "1.5", margin: 0 }}>
                         {dash.description || "Real-time telemetry and hardware status monitoring."}
                       </p>
                     </div>
@@ -1060,10 +1060,10 @@ export default function DashboardPage() {
                         alignItems: "center",
                         justifyContent: "space-between",
                         padding: "9px 14px",
-                        borderRadius: "6px",
-                        backgroundColor: "#FFF7ED",
-                        color: "#EA580C",
-                        border: "1px solid #FFEDD5",
+                        borderRadius: "4px",
+                        backgroundColor: "rgba(255, 90, 31, 0.12)",
+                        color: "#FF5A1F",
+                        border: "1px solid rgba(255, 90, 31, 0.30)",
                         fontSize: "12.5px",
                         fontWeight: "700",
                         textDecoration: "none",
@@ -1082,7 +1082,7 @@ export default function DashboardPage() {
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
                 <thead>
-                  <tr style={{ borderBottom: "1px solid #E2E8F0", backgroundColor: "#F8FAFC", color: "#64748B", textAlign: "left" }}>
+                  <tr style={{ borderBottom: "1px solid #DDD8CE", backgroundColor: "#EFECE4", color: "#5B616E", textAlign: "left" }}>
                     <th style={{ padding: "12px 24px", fontWeight: "600" }}>Dashboard</th>
                     <th style={{ padding: "12px 16px", fontWeight: "600" }}>Description</th>
                     <th style={{ padding: "12px 16px", fontWeight: "600" }}>Widgets</th>
@@ -1101,23 +1101,23 @@ export default function DashboardPage() {
                       <tr
                         key={dashId}
                         style={{
-                          borderBottom: "1px solid #F1F5F9",
+                          borderBottom: "1px solid #EFECE4",
                           backgroundColor: isPinned ? "#FFFDFB" : "transparent",
                           transition: "background-color 0.1s ease",
                         }}
                       >
-                        <td style={{ padding: "14px 24px", color: "#0F172A", fontWeight: "600" }}>
+                        <td style={{ padding: "14px 24px", color: "#16181D", fontWeight: "600" }}>
                           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                            <Activity size={15} color="#EA580C" />
+                            <Activity size={15} color="#FF5A1F" />
                             <span>{dash.name || "Telemetry Dashboard"}</span>
                             {isPinned && (
                               <span
                                 style={{
                                   fontSize: "10px",
                                   fontWeight: "700",
-                                  color: "#EA580C",
-                                  backgroundColor: "#FFF7ED",
-                                  border: "1px solid #FFEDD5",
+                                  color: "#FF5A1F",
+                                  backgroundColor: "rgba(255, 90, 31, 0.12)",
+                                  border: "1px solid rgba(255, 90, 31, 0.30)",
                                   borderRadius: "9999px",
                                   padding: "1px 6px",
                                   display: "inline-flex",
@@ -1125,15 +1125,15 @@ export default function DashboardPage() {
                                   gap: "3px",
                                 }}
                               >
-                                <Pin size={9} color="#EA580C" /> Pinned
+                                <Pin size={9} color="#FF5A1F" /> Pinned
                               </span>
                             )}
                           </div>
                         </td>
-                        <td style={{ padding: "14px 16px", color: "#64748B" }}>
+                        <td style={{ padding: "14px 16px", color: "#5B616E" }}>
                           {dash.description || "Hardware monitoring"}
                         </td>
-                        <td style={{ padding: "14px 16px", fontFamily: "monospace", color: "#334155", fontWeight: "600" }}>
+                        <td style={{ padding: "14px 16px", fontFamily: "'JetBrains Mono', monospace", color: "#16181D", fontWeight: "600" }}>
                           {widgetCount} widgets
                         </td>
                         <td style={{ padding: "14px 16px" }}>
@@ -1163,16 +1163,16 @@ export default function DashboardPage() {
                                 alignItems: "center",
                                 gap: "4px",
                                 padding: "6px 10px",
-                                borderRadius: "6px",
-                                backgroundColor: isPinned ? "#FFF7ED" : "#F8FAFC",
-                                color: isPinned ? "#EA580C" : "#64748B",
-                                border: `1px solid ${isPinned ? "#FDBA74" : "#E2E8F0"}`,
+                                borderRadius: "4px",
+                                backgroundColor: isPinned ? "rgba(255, 90, 31, 0.12)" : "#EFECE4",
+                                color: isPinned ? "#FF5A1F" : "#5B616E",
+                                border: `1px solid ${isPinned ? "#FDBA74" : "#DDD8CE"}`,
                                 fontSize: "11.5px",
                                 fontWeight: "600",
                                 cursor: "pointer",
                               }}
                             >
-                              <Pin size={12} color={isPinned ? "#EA580C" : "#64748B"} />
+                              <Pin size={12} color={isPinned ? "#FF5A1F" : "#5B616E"} />
                               <span>{isPinLoading ? "..." : isPinned ? "Pinned" : "Pin"}</span>
                             </button>
                             <Link
@@ -1182,10 +1182,10 @@ export default function DashboardPage() {
                                 alignItems: "center",
                                 gap: "4px",
                                 padding: "6px 12px",
-                                borderRadius: "6px",
-                                backgroundColor: "#FFF7ED",
-                                color: "#EA580C",
-                                border: "1px solid #FFEDD5",
+                                borderRadius: "4px",
+                                backgroundColor: "rgba(255, 90, 31, 0.12)",
+                                color: "#FF5A1F",
+                                border: "1px solid rgba(255, 90, 31, 0.30)",
                                 fontSize: "12px",
                                 fontWeight: "700",
                                 textDecoration: "none",
@@ -1206,34 +1206,34 @@ export default function DashboardPage() {
         </section>
 
         {/* ──────────────────────────────────────────────────────────
-            RECENT TELEMETRY & INGEST AUDIT TABLE (#FFFFFF card)
+            RECENT TELEMETRY & INGEST AUDIT TABLE (#FBFAF6 card)
             ────────────────────────────────────────────────────────── */}
         <section
           style={{
-            backgroundColor: "#FFFFFF",
-            border: "1px solid #E2E8F0",
-            borderRadius: "12px",
-            boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+            backgroundColor: "#FBFAF6",
+            border: "1px solid #DDD8CE",
+            borderRadius: "4px",
+            boxShadow: "none",
             overflow: "hidden",
           }}
         >
           <div
             style={{
               padding: "16px 24px",
-              borderBottom: "1px solid #E2E8F0",
+              borderBottom: "1px solid #DDD8CE",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              backgroundColor: "#FFFFFF",
+              backgroundColor: "#FBFAF6",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <Clock size={16} color="#64748B" />
-              <span style={{ fontSize: "14.5px", fontWeight: "700", color: "#0F172A" }}>
+              <Clock size={16} color="#5B616E" />
+              <span style={{ fontSize: "14.5px", fontWeight: "700", color: "#16181D" }}>
                 Recent Telemetry Packets
               </span>
             </div>
-            <span style={{ fontSize: "11px", color: "#64748B", fontFamily: "monospace" }}>
+            <span style={{ fontSize: "11px", color: "#5B616E", fontFamily: "'JetBrains Mono', monospace" }}>
               Fastify Port 4001 • Mosquitto Port 1883
             </span>
           </div>
@@ -1241,7 +1241,7 @@ export default function DashboardPage() {
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12.5px" }}>
               <thead>
-                <tr style={{ borderBottom: "1px solid #E2E8F0", backgroundColor: "#F8FAFC", color: "#64748B", textAlign: "left" }}>
+                <tr style={{ borderBottom: "1px solid #DDD8CE", backgroundColor: "#EFECE4", color: "#5B616E", textAlign: "left" }}>
                   <th style={{ padding: "10px 24px", fontWeight: "600" }}>Time</th>
                   <th style={{ padding: "10px 16px", fontWeight: "600" }}>Source Node</th>
                   <th style={{ padding: "10px 16px", fontWeight: "600" }}>Channel</th>
@@ -1252,23 +1252,23 @@ export default function DashboardPage() {
               <tbody>
                 {recentPackets.length === 0 ? (
                   <tr>
-                    <td colSpan={5} style={{ padding: "28px 20px", textAlign: "center", color: "#64748B" }}>
+                    <td colSpan={5} style={{ padding: "28px 20px", textAlign: "center", color: "#5B616E" }}>
                       Listening for incoming MQTT telemetry packets...
                     </td>
                   </tr>
                 ) : (
                   recentPackets.map((pkt) => (
-                    <tr key={pkt.id} style={{ borderBottom: "1px solid #F1F5F9" }}>
-                      <td style={{ padding: "12px 24px", fontFamily: "monospace", color: "#334155" }}>
+                    <tr key={pkt.id} style={{ borderBottom: "1px solid #EFECE4" }}>
+                      <td style={{ padding: "12px 24px", fontFamily: "'JetBrains Mono', monospace", color: "#16181D" }}>
                         {pkt.time}
                       </td>
-                      <td style={{ padding: "12px 16px", fontFamily: "monospace", color: "#EA580C", fontWeight: "600" }}>
+                      <td style={{ padding: "12px 16px", fontFamily: "'JetBrains Mono', monospace", color: "#FF5A1F", fontWeight: "600" }}>
                         {pkt.devId}
                       </td>
-                      <td style={{ padding: "12px 16px", color: "#64748B" }}>
+                      <td style={{ padding: "12px 16px", color: "#5B616E" }}>
                         {pkt.type}
                       </td>
-                      <td style={{ padding: "12px 16px", fontFamily: "monospace", color: "#0284C7" }}>
+                      <td style={{ padding: "12px 16px", fontFamily: "'JetBrains Mono', monospace", color: "#0284C7" }}>
                         {pkt.summary}
                       </td>
                       <td style={{ padding: "12px 24px", textAlign: "right" }}>
@@ -1298,66 +1298,66 @@ export default function DashboardPage() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
             gap: "14px",
           }}
         >
           <Link
             href="/products"
             style={{
-              backgroundColor: "#FFFFFF",
-              border: "1px solid #E2E8F0",
-              borderRadius: "12px",
+              backgroundColor: "#FBFAF6",
+              border: "1px solid #DDD8CE",
+              borderRadius: "4px",
               padding: "16px 20px",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
               textDecoration: "none",
-              color: "#0F172A",
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+              color: "#16181D",
+              boxShadow: "none",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <Cpu size={18} color="#EA580C" />
+              <Cpu size={18} color="#FF5A1F" />
               <div>
-                <div style={{ fontSize: "13.5px", fontWeight: "700", color: "#0F172A" }}>
+                <div style={{ fontSize: "13.5px", fontWeight: "700", color: "#16181D" }}>
                   Device Catalog
                 </div>
-                <div style={{ fontSize: "11.5px", color: "#64748B" }}>
+                <div style={{ fontSize: "11.5px", color: "#5B616E" }}>
                   Supported hardware microcontrollers
                 </div>
               </div>
             </div>
-            <ArrowUpRight size={15} color="#94A3B8" />
+            <ArrowUpRight size={15} color="#787E8C" />
           </Link>
 
           <Link
             href="/documentation"
             style={{
-              backgroundColor: "#FFFFFF",
-              border: "1px solid #E2E8F0",
-              borderRadius: "12px",
+              backgroundColor: "#FBFAF6",
+              border: "1px solid #DDD8CE",
+              borderRadius: "4px",
               padding: "16px 20px",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
               textDecoration: "none",
-              color: "#0F172A",
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+              color: "#16181D",
+              boxShadow: "none",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
               <Layers size={18} color="#0284C7" />
               <div>
-                <div style={{ fontSize: "13.5px", fontWeight: "700", color: "#0F172A" }}>
+                <div style={{ fontSize: "13.5px", fontWeight: "700", color: "#16181D" }}>
                   Firmware Documentation
                 </div>
-                <div style={{ fontSize: "11.5px", color: "#64748B" }}>
+                <div style={{ fontSize: "11.5px", color: "#5B616E" }}>
                   MQTT, WebSocket & C++ SDK guides
                 </div>
               </div>
             </div>
-            <ArrowUpRight size={15} color="#94A3B8" />
+            <ArrowUpRight size={15} color="#787E8C" />
           </Link>
         </div>
       </div>

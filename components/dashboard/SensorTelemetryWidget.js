@@ -39,19 +39,19 @@ export default function SensorTelemetryWidget({
   return (
     <div
       onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = "#CBD5E1";
-        e.currentTarget.style.boxShadow = "0 4px 14px rgba(15, 23, 42, 0.07)";
+        e.currentTarget.style.borderColor = "#C8C2B6";
+        e.currentTarget.style.boxShadow = "none";
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = "#E2E8F0";
-        e.currentTarget.style.boxShadow = "0 2px 8px rgba(15, 23, 42, 0.04)";
+        e.currentTarget.style.borderColor = "#DDD8CE";
+        e.currentTarget.style.boxShadow = "none";
       }}
       style={{
-        backgroundColor: "#FFFFFF",
-        border: "1px solid #E2E8F0",
-        borderRadius: "12px",
+        backgroundColor: "#FBFAF6",
+        border: "1px solid #DDD8CE",
+        borderRadius: "4px",
         padding: "20px 24px",
-        boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+        boxShadow: "none",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
@@ -63,15 +63,15 @@ export default function SensorTelemetryWidget({
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", marginBottom: "12px" }}>
           <div>
-            <div style={{ fontSize: "14.5px", fontWeight: "700", color: "#334155" }}>{title}</div>
-            <div style={{ fontSize: "11.5px", color: "#64748B", display: "flex", alignItems: "center", gap: "6px", marginTop: "3px" }}>
+            <div style={{ fontSize: "14.5px", fontWeight: "700", color: "#16181D" }}>{title}</div>
+            <div style={{ fontSize: "11.5px", color: "#5B616E", display: "flex", alignItems: "center", gap: "6px", marginTop: "3px" }}>
               <span>{deviceName}</span>
-              <span style={{ color: "#CBD5E1" }}>•</span>
+              <span style={{ color: "#C8C2B6" }}>•</span>
               <span
                 style={{
                   color: deviceStatus === "online" ? "#059669" : "#DC2626",
                   fontWeight: "600",
-                  fontFamily: "monospace",
+                  fontFamily: "'JetBrains Mono', monospace",
                 }}
               >
                 {deviceStatus.toUpperCase()}
@@ -83,13 +83,13 @@ export default function SensorTelemetryWidget({
             style={{
               width: "32px",
               height: "32px",
-              borderRadius: "6px",
-              backgroundColor: isTemp ? "#FFF7ED" : isHum ? "#F0F9FF" : "#F8FAFC",
-              border: `1px solid ${isTemp ? "#FFEDD5" : isHum ? "#E0F2FE" : "#E2E8F0"}`,
+              borderRadius: "4px",
+              backgroundColor: isTemp ? "rgba(255, 90, 31, 0.12)" : isHum ? "#F0F9FF" : "#EFECE4",
+              border: `1px solid ${isTemp ? "rgba(255, 90, 31, 0.30)" : isHum ? "#E0F2FE" : "#DDD8CE"}`,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: isTemp ? "#EA580C" : isHum ? "#0284C7" : "#64748B",
+              color: isTemp ? "#FF5A1F" : isHum ? "#0284C7" : "#5B616E",
               flexShrink: 0,
             }}
           >
@@ -103,8 +103,8 @@ export default function SensorTelemetryWidget({
             style={{
               fontSize: "32px",
               fontWeight: "800",
-              color: "#0F172A",
-              fontFamily: "monospace",
+              color: "#16181D",
+              fontFamily: "'JetBrains Mono', monospace",
               letterSpacing: "-0.03em",
               lineHeight: 1,
             }}
@@ -116,8 +116,8 @@ export default function SensorTelemetryWidget({
               style={{
                 fontSize: "14px",
                 fontWeight: "700",
-                color: "#64748B",
-                fontFamily: "monospace",
+                color: "#5B616E",
+                fontFamily: "'JetBrains Mono', monospace",
               }}
             >
               {unit}
@@ -133,8 +133,8 @@ export default function SensorTelemetryWidget({
                 width: "100%",
                 height: "6px",
                 borderRadius: "9999px",
-                backgroundColor: "#F1F5F9",
-                border: "1px solid #E2E8F0",
+                backgroundColor: "#EFECE4",
+                border: "1px solid #DDD8CE",
                 overflow: "hidden",
                 margin: "10px 0 6px",
               }}
@@ -143,15 +143,15 @@ export default function SensorTelemetryWidget({
                 style={{
                   width: `${percentGauge}%`,
                   height: "100%",
-                  backgroundColor: percentGauge > 80 ? "#DC2626" : percentGauge > 60 ? "#F97316" : "#10B981",
+                  backgroundColor: percentGauge > 80 ? "#DC2626" : percentGauge > 60 ? "#FF5A1F" : "#10B981",
                   borderRadius: "9999px",
                   transition: "width 0.3s ease",
                 }}
               />
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10.5px", color: "#64748B", fontFamily: "monospace" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10.5px", color: "#5B616E", fontFamily: "'JetBrains Mono', monospace" }}>
               <span>{min}{unit}</span>
-              <span style={{ color: "#0F172A", fontWeight: "600" }}>{Math.round(percentGauge)}%</span>
+              <span style={{ color: "#16181D", fontWeight: "600" }}>{Math.round(percentGauge)}%</span>
               <span>{max}{unit}</span>
             </div>
           </div>
@@ -160,14 +160,14 @@ export default function SensorTelemetryWidget({
             <svg width="100%" height="36" viewBox={`0 0 ${sparkW} ${sparkH}`} preserveAspectRatio="none">
               <defs>
                 <linearGradient id={`grad_${title.replace(/\s+/g, "_")}`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#F97316" stopOpacity="0.2" />
-                  <stop offset="100%" stopColor="#F97316" stopOpacity="0.0" />
+                  <stop offset="0%" stopColor="#FF5A1F" stopOpacity="0.2" />
+                  <stop offset="100%" stopColor="#FF5A1F" stopOpacity="0.0" />
                 </linearGradient>
               </defs>
               <polygon points={`0,${sparkH} ${points} ${sparkW},${sparkH}`} fill={`url(#grad_${title.replace(/\s+/g, "_")})`} />
               <polyline
                 fill="none"
-                stroke="#F97316"
+                stroke="#FF5A1F"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -181,15 +181,15 @@ export default function SensorTelemetryWidget({
       {/* Footer */}
       <div
         style={{
-          borderTop: "1px solid #F1F5F9",
+          borderTop: "1px solid #EFECE4",
           paddingTop: "10px",
           marginTop: "6px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           fontSize: "11px",
-          color: "#94A3B8",
-          fontFamily: "monospace",
+          color: "#787E8C",
+          fontFamily: "'JetBrains Mono', monospace",
         }}
       >
         <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
@@ -203,7 +203,7 @@ export default function SensorTelemetryWidget({
           />
           {isLiveWs ? "Fastify Live" : "Polling"}
         </span>
-        <span style={{ color: "#64748B" }}>Key: {metricKey}</span>
+        <span style={{ color: "#5B616E" }}>Key: {metricKey}</span>
       </div>
     </div>
   );

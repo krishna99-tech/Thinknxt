@@ -43,10 +43,10 @@ export default function WorkspacesModal({
         style={{
           width: "100%",
           maxWidth: "640px",
-          backgroundColor: "#FFFFFF",
-          border: "1px solid #E2E8F0",
-          borderRadius: "12px",
-          boxShadow: "0 20px 40px rgba(15, 23, 42, 0.15)",
+          backgroundColor: "#FBFAF6",
+          border: "1px solid #DDD8CE",
+          borderRadius: "4px",
+          boxShadow: "none",
           display: "flex",
           flexDirection: "column",
           maxHeight: "85vh",
@@ -58,7 +58,7 @@ export default function WorkspacesModal({
         <div
           style={{
             padding: "18px 24px",
-            borderBottom: "1px solid #E2E8F0",
+            borderBottom: "1px solid #DDD8CE",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -69,22 +69,22 @@ export default function WorkspacesModal({
               style={{
                 width: "36px",
                 height: "36px",
-                borderRadius: "8px",
-                backgroundColor: "#FFF7ED",
-                border: "1px solid #FFEDD5",
+                borderRadius: "4px",
+                backgroundColor: "rgba(255, 90, 31, 0.12)",
+                border: "1px solid rgba(255, 90, 31, 0.30)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#EA580C",
+                color: "#FF5A1F",
               }}
             >
               <Folder size={18} />
             </div>
             <div>
-              <h2 style={{ fontSize: "16px", fontWeight: "700", color: "#0F172A", margin: 0 }}>
+              <h2 style={{ fontSize: "16px", fontWeight: "700", color: "#16181D", margin: 0 }}>
                 Configured Workspaces & Tenants
               </h2>
-              <p style={{ fontSize: "12px", color: "#64748B", margin: "2px 0 0" }}>
+              <p style={{ fontSize: "12px", color: "#5B616E", margin: "2px 0 0" }}>
                 Switch active tenant partitions or review your assigned workspace roles.
               </p>
             </div>
@@ -96,7 +96,7 @@ export default function WorkspacesModal({
             style={{
               background: "transparent",
               border: "none",
-              color: "#64748B",
+              color: "#5B616E",
               cursor: "pointer",
               padding: "4px",
               borderRadius: "4px",
@@ -110,18 +110,18 @@ export default function WorkspacesModal({
         <div
           style={{
             padding: "14px 24px",
-            borderBottom: "1px solid #E2E8F0",
+            borderBottom: "1px solid #DDD8CE",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             gap: "12px",
-            backgroundColor: "#F8FAFC",
+            backgroundColor: "#EFECE4",
           }}
         >
           <div style={{ position: "relative", flex: 1 }}>
             <Search
               size={14}
-              color="#64748B"
+              color="#5B616E"
               style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)" }}
             />
             <input
@@ -131,11 +131,11 @@ export default function WorkspacesModal({
               onChange={(e) => setSearch(e.target.value)}
               style={{
                 width: "100%",
-                backgroundColor: "#FFFFFF",
-                border: "1px solid #CBD5E1",
-                borderRadius: "6px",
+                backgroundColor: "#FBFAF6",
+                border: "1px solid #C8C2B6",
+                borderRadius: "4px",
                 padding: "8px 12px 8px 34px",
-                color: "#0F172A",
+                color: "#16181D",
                 fontSize: "12.5px",
                 outline: "none",
               }}
@@ -152,9 +152,9 @@ export default function WorkspacesModal({
               alignItems: "center",
               gap: "6px",
               padding: "8px 14px",
-              borderRadius: "6px",
+              borderRadius: "4px",
               backgroundColor: "rgba(249, 115, 22, 0.1)",
-              color: "#EA580C",
+              color: "#FF5A1F",
               border: "1px solid rgba(249, 115, 22, 0.3)",
               fontSize: "12px",
               fontWeight: "600",
@@ -171,7 +171,7 @@ export default function WorkspacesModal({
         {/* Workspaces List */}
         <div style={{ padding: "16px 24px", overflowY: "auto", flex: 1, display: "flex", flexDirection: "column", gap: "10px" }}>
           {filtered.length === 0 ? (
-            <div style={{ padding: "40px 10px", textAlign: "center", color: "#64748B", fontSize: "13px" }}>
+            <div style={{ padding: "40px 10px", textAlign: "center", color: "#5B616E", fontSize: "13px" }}>
               No workspaces found matching "{search}".
             </div>
           ) : (
@@ -185,9 +185,9 @@ export default function WorkspacesModal({
                 <div
                   key={id}
                   style={{
-                    backgroundColor: isSelected ? "#FFF7ED" : "#F8FAFC",
-                    border: `1px solid ${isSelected ? "#FDBA74" : "#E2E8F0"}`,
-                    borderRadius: "8px",
+                    backgroundColor: isSelected ? "rgba(255, 90, 31, 0.12)" : "#EFECE4",
+                    border: `1px solid ${isSelected ? "#FDBA74" : "#DDD8CE"}`,
+                    borderRadius: "4px",
                     padding: "14px 16px",
                     display: "flex",
                     alignItems: "center",
@@ -201,13 +201,13 @@ export default function WorkspacesModal({
                       style={{
                         width: "36px",
                         height: "36px",
-                        borderRadius: "6px",
-                        backgroundColor: isSelected ? "#FFEDD5" : "#FFFFFF",
-                        border: `1px solid ${isSelected ? "#FDBA74" : "#E2E8F0"}`,
+                        borderRadius: "4px",
+                        backgroundColor: isSelected ? "rgba(255, 90, 31, 0.30)" : "#FBFAF6",
+                        border: `1px solid ${isSelected ? "#FDBA74" : "#DDD8CE"}`,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        color: isSelected ? "#EA580C" : "#64748B",
+                        color: isSelected ? "#FF5A1F" : "#5B616E",
                       }}
                     >
                       <Folder size={18} />
@@ -215,7 +215,7 @@ export default function WorkspacesModal({
 
                     <div style={{ display: "flex", flexDirection: "column" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                        <span style={{ fontSize: "13.5px", fontWeight: "700", color: "#0F172A" }}>
+                        <span style={{ fontSize: "13.5px", fontWeight: "700", color: "#16181D" }}>
                           {name}
                         </span>
                         {isSelected && (
@@ -240,15 +240,15 @@ export default function WorkspacesModal({
                       </div>
 
                       <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "3px" }}>
-                        <span style={{ fontSize: "11px", color: "#64748B", fontFamily: "monospace" }}>
-                          ID: <span style={{ color: "#334155" }}>{id}</span>
+                        <span style={{ fontSize: "11px", color: "#5B616E", fontFamily: "'JetBrains Mono', monospace" }}>
+                          ID: <span style={{ color: "#16181D" }}>{id}</span>
                         </span>
-                        <span style={{ color: "#CBD5E1" }}>•</span>
+                        <span style={{ color: "#C8C2B6" }}>•</span>
                         <span
                           style={{
                             fontSize: "10.5px",
                             fontWeight: "600",
-                            color: "#EA580C",
+                            color: "#FF5A1F",
                             textTransform: "capitalize",
                           }}
                         >
@@ -282,10 +282,10 @@ export default function WorkspacesModal({
                         }}
                         style={{
                           padding: "6px 14px",
-                          borderRadius: "6px",
-                          backgroundColor: "#FFFFFF",
-                          border: "1px solid #CBD5E1",
-                          color: "#0F172A",
+                          borderRadius: "4px",
+                          backgroundColor: "#FBFAF6",
+                          border: "1px solid #C8C2B6",
+                          color: "#16181D",
                           fontSize: "12px",
                           fontWeight: "600",
                           cursor: "pointer",
@@ -305,13 +305,13 @@ export default function WorkspacesModal({
         <div
           style={{
             padding: "14px 24px",
-            borderTop: "1px solid #E2E8F0",
-            backgroundColor: "#F8FAFC",
+            borderTop: "1px solid #DDD8CE",
+            backgroundColor: "#EFECE4",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             fontSize: "12px",
-            color: "#64748B",
+            color: "#5B616E",
           }}
         >
           <span>Total Workspaces: <strong>{workspaces.length}</strong></span>
@@ -320,10 +320,10 @@ export default function WorkspacesModal({
             onClick={onClose}
             style={{
               padding: "6px 14px",
-              borderRadius: "6px",
-              backgroundColor: "#FFFFFF",
-              border: "1px solid #CBD5E1",
-              color: "#334155",
+              borderRadius: "4px",
+              backgroundColor: "#FBFAF6",
+              border: "1px solid #C8C2B6",
+              color: "#16181D",
               fontSize: "12px",
               fontWeight: "600",
               cursor: "pointer",

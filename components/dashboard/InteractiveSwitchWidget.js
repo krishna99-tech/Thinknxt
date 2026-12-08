@@ -30,19 +30,19 @@ export default function InteractiveSwitchWidget({
   return (
     <div
       onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = "#CBD5E1";
-        e.currentTarget.style.boxShadow = "0 4px 14px rgba(15, 23, 42, 0.07)";
+        e.currentTarget.style.borderColor = "#C8C2B6";
+        e.currentTarget.style.boxShadow = "none";
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = "#E2E8F0";
-        e.currentTarget.style.boxShadow = "0 2px 8px rgba(15, 23, 42, 0.04)";
+        e.currentTarget.style.borderColor = "#DDD8CE";
+        e.currentTarget.style.boxShadow = "none";
       }}
       style={{
-        backgroundColor: "#FFFFFF",
-        border: "1px solid #E2E8F0",
-        borderRadius: "12px",
+        backgroundColor: "#FBFAF6",
+        border: "1px solid #DDD8CE",
+        borderRadius: "4px",
         padding: "20px 24px",
-        boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+        boxShadow: "none",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
@@ -54,15 +54,15 @@ export default function InteractiveSwitchWidget({
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", marginBottom: "14px" }}>
           <div>
-            <div style={{ fontSize: "14.5px", fontWeight: "700", color: "#334155" }}>{title}</div>
-            <div style={{ fontSize: "11.5px", color: "#64748B", display: "flex", alignItems: "center", gap: "6px", marginTop: "3px" }}>
+            <div style={{ fontSize: "14.5px", fontWeight: "700", color: "#16181D" }}>{title}</div>
+            <div style={{ fontSize: "11.5px", color: "#5B616E", display: "flex", alignItems: "center", gap: "6px", marginTop: "3px" }}>
               <span>{deviceName}</span>
-              <span style={{ color: "#CBD5E1" }}>•</span>
+              <span style={{ color: "#C8C2B6" }}>•</span>
               <span
                 style={{
                   color: deviceStatus === "online" ? "#059669" : "#DC2626",
                   fontWeight: "600",
-                  fontFamily: "monospace",
+                  fontFamily: "'JetBrains Mono', monospace",
                 }}
               >
                 {deviceStatus.toUpperCase()}
@@ -74,13 +74,13 @@ export default function InteractiveSwitchWidget({
             style={{
               width: "32px",
               height: "32px",
-              borderRadius: "6px",
-              backgroundColor: "#FFF7ED",
-              border: "1px solid #FFEDD5",
+              borderRadius: "4px",
+              backgroundColor: "rgba(255, 90, 31, 0.12)",
+              border: "1px solid rgba(255, 90, 31, 0.30)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#EA580C",
+              color: "#FF5A1F",
               flexShrink: 0,
             }}
           >
@@ -92,9 +92,9 @@ export default function InteractiveSwitchWidget({
         <div
           style={{
             padding: "14px 16px",
-            borderRadius: "8px",
-            backgroundColor: "#F8FAFC",
-            border: "1px solid #E2E8F0",
+            borderRadius: "4px",
+            backgroundColor: "#EFECE4",
+            border: "1px solid #DDD8CE",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -106,13 +106,13 @@ export default function InteractiveSwitchWidget({
               style={{
                 fontSize: "12px",
                 fontWeight: "700",
-                fontFamily: "monospace",
-                color: isOn ? "#059669" : "#64748B",
+                fontFamily: "'JetBrains Mono', monospace",
+                color: isOn ? "#059669" : "#5B616E",
               }}
             >
               {isOn ? "STATE: HIGH (1)" : "STATE: LOW (0)"}
             </span>
-            <span style={{ fontSize: "11px", color: "#64748B", marginTop: "2px", fontFamily: "monospace" }}>
+            <span style={{ fontSize: "11px", color: "#5B616E", marginTop: "2px", fontFamily: "'JetBrains Mono', monospace" }}>
               Pin: {pin.toUpperCase()}
             </span>
           </div>
@@ -129,8 +129,8 @@ export default function InteractiveSwitchWidget({
               cursor: isSending ? "not-allowed" : "pointer",
               display: "flex",
               alignItems: "center",
-              backgroundColor: isOn ? "#F97316" : "#E2E8F0",
-              border: `1px solid ${isOn ? "#EA580C" : "#CBD5E1"}`,
+              backgroundColor: isOn ? "#FF5A1F" : "#DDD8CE",
+              border: `1px solid ${isOn ? "#FF5A1F" : "#C8C2B6"}`,
               justifyContent: isOn ? "flex-end" : "flex-start",
               transition: "all 0.2s ease",
               opacity: isSending ? 0.6 : 1,
@@ -142,8 +142,8 @@ export default function InteractiveSwitchWidget({
                 width: "20px",
                 height: "20px",
                 borderRadius: "50%",
-                backgroundColor: "#FFFFFF",
-                boxShadow: "0 1px 3px rgba(15, 23, 42, 0.2)",
+                backgroundColor: "#FBFAF6",
+                boxShadow: "none",
               }}
             />
           </button>
@@ -153,15 +153,15 @@ export default function InteractiveSwitchWidget({
       {/* Footer */}
       <div
         style={{
-          borderTop: "1px solid #F1F5F9",
+          borderTop: "1px solid #EFECE4",
           paddingTop: "10px",
           marginTop: "6px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           fontSize: "11px",
-          color: "#94A3B8",
-          fontFamily: "monospace",
+          color: "#787E8C",
+          fontFamily: "'JetBrains Mono', monospace",
         }}
       >
         <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
@@ -175,7 +175,7 @@ export default function InteractiveSwitchWidget({
           />
           {isSending ? "Dispatching..." : "Hardware Downlink Ready"}
         </span>
-        <span style={{ color: "#64748B" }}>{pin}</span>
+        <span style={{ color: "#5B616E" }}>{pin}</span>
       </div>
     </div>
   );

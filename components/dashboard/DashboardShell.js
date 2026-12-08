@@ -144,13 +144,17 @@ export default function DashboardShell({
         display: "flex",
         minHeight: "100vh",
         width: "100%",
-        backgroundColor: "#F5F7FA",
-        color: "#0F172A",
-        fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        backgroundColor: "#F2EFE8",
+        backgroundImage:
+          "linear-gradient(rgba(22, 24, 29, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 24, 29, 0.045) 1px, transparent 1px)",
+        backgroundSize: "32px 32px",
+        color: "#16181D",
+        fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         position: "relative",
       }}
     >
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
         @media (max-width: 768px) {
           .shell-sidebar {
             transform: translateX(-100%) !important;
@@ -169,15 +173,20 @@ export default function DashboardShell({
           .shell-main-viewport {
             margin-left: 0 !important;
             width: 100% !important;
+            min-width: 0 !important;
           }
           .shell-hamburger-btn {
             display: inline-flex !important;
           }
           .shell-header {
-            padding: 0 16px !important;
+            padding: 8px 14px !important;
+            height: auto !important;
+            min-height: 52px !important;
+            flex-wrap: wrap !important;
+            gap: 8px !important;
           }
           .shell-content {
-            padding: 16px 14px 40px !important;
+            padding: 14px 12px 36px !important;
           }
           .shell-hide-mobile {
             display: none !important;
@@ -197,66 +206,70 @@ export default function DashboardShell({
           }
         }
 
-        /* ── Modern Interactive Hover & Focus States (Palette #111827 / #1F2937 / #F97316) ── */
+        /* ── Swiss Industrial Interactive Hover & Focus States (#16181D / #22262E / #FF5A1F) ── */
         .shell-nav-link {
           transition: background-color 0.15s ease, color 0.15s ease, border-left-color 0.15s ease !important;
+          border-radius: 4px !important;
           outline: none;
         }
         .shell-nav-link:focus-visible {
-          outline: 2px solid #F97316 !important;
+          outline: 2px solid #FF5A1F !important;
           outline-offset: -2px !important;
         }
         .shell-nav-link:hover:not(.active) {
-          background-color: #1F2937 !important;
-          color: #F9FAFB !important;
+          background-color: #22262E !important;
+          color: #FBFAF6 !important;
         }
         .shell-nav-link.active {
-          background-color: #292524 !important;
-          color: #FDBA74 !important;
-          border-left: 3px solid #F97316 !important;
+          background-color: #22262E !important;
+          color: #FBFAF6 !important;
+          border-left: 3px solid #FF5A1F !important;
         }
         .shell-nav-link.active:hover {
-          background-color: #332D2B !important;
-          color: #FDBA74 !important;
+          background-color: #2A2F3A !important;
+          color: #FBFAF6 !important;
         }
         .shell-subnav-link {
           transition: background-color 0.15s ease, color 0.15s ease !important;
+          border-radius: 4px !important;
           outline: none;
         }
         .shell-subnav-link:focus-visible {
-          outline: 2px solid #F97316 !important;
+          outline: 2px solid #FF5A1F !important;
           outline-offset: -2px !important;
         }
         .shell-subnav-link:hover:not(.active) {
-          background-color: #1F2937 !important;
-          color: #F9FAFB !important;
+          background-color: #22262E !important;
+          color: #FBFAF6 !important;
         }
         .shell-subnav-link.active {
-          background-color: #292524 !important;
-          color: #FDBA74 !important;
+          background-color: #22262E !important;
+          color: #FF5A1F !important;
         }
         .shell-subnav-link.active:hover {
-          background-color: #332D2B !important;
-          color: #FDBA74 !important;
+          background-color: #2A2F3A !important;
+          color: #FF5A1F !important;
         }
         .shell-ws-switcher {
           outline: none;
+          border-radius: 4px !important;
           transition: background-color 0.15s ease, border-color 0.15s ease;
         }
         .shell-ws-switcher:hover {
-          background-color: #242F3E !important;
-          border-color: #374151 !important;
+          background-color: #22262E !important;
+          border-color: #373D49 !important;
         }
         .shell-ws-switcher:focus-visible {
-          outline: 2px solid #F97316 !important;
+          outline: 2px solid #FF5A1F !important;
           outline-offset: 1px !important;
         }
         .shell-user-card-btn {
           outline: none;
+          border-radius: 4px !important;
           transition: background-color 0.15s ease !important;
         }
         .shell-user-card-btn:hover {
-          background-color: #1F2937 !important;
+          background-color: #22262E !important;
         }
         .shell-user-card-btn:focus-visible {
           outline: 2px solid #F97316 !important;
@@ -332,8 +345,8 @@ export default function DashboardShell({
           position: "fixed",
           top: 0,
           left: 0,
-          backgroundColor: "#111827",
-          borderRight: "1px solid #273244",
+          backgroundColor: "#16181D",
+          borderRight: "1px solid #2A2E37",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -347,7 +360,7 @@ export default function DashboardShell({
           <div
             style={{
               padding: sidebarCollapsed ? "16px 12px" : "16px 16px",
-              borderBottom: "1px solid #273244",
+              borderBottom: "1px solid #2A2E37",
               display: "flex",
               alignItems: "center",
               justifyContent: sidebarCollapsed ? "center" : "space-between",
@@ -375,17 +388,17 @@ export default function DashboardShell({
                   style={{
                     width: "32px",
                     height: "32px",
-                    borderRadius: "8px",
-                    backgroundColor: "#F97316",
+                    borderRadius: "4px",
+                    backgroundColor: "#FF5A1F",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: "#FFFFFF",
-                    boxShadow: "0 2px 8px rgba(249, 115, 22, 0.35)",
+                    color: "#16181D",
+                    boxShadow: "none",
                     transition: "transform 0.15s ease",
                   }}
                 >
-                  <Zap size={18} strokeWidth={2.5} color="#FFFFFF" />
+                  <Zap size={18} strokeWidth={2.5} color="#16181D" />
                 </div>
               </button>
             ) : (
@@ -404,38 +417,41 @@ export default function DashboardShell({
                   style={{
                     width: "32px",
                     height: "32px",
-                    borderRadius: "8px",
-                    backgroundColor: "#F97316",
+                    borderRadius: "4px",
+                    backgroundColor: "#FF5A1F",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: "#FFFFFF",
-                    boxShadow: "0 2px 8px rgba(249, 115, 22, 0.35)",
+                    color: "#16181D",
+                    boxShadow: "none",
                     flexShrink: 0,
                   }}
                 >
-                  <Zap size={18} strokeWidth={2.5} color="#FFFFFF" />
+                  <Zap size={18} strokeWidth={2.5} color="#16181D" />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <span style={{ fontSize: "14px", fontWeight: "800", letterSpacing: "-0.01em", color: "#F9FAFB" }}>
+                    <span style={{ fontSize: "14px", fontWeight: "700", letterSpacing: "-0.02em", color: "#FBFAF6" }}>
                       ThingsNXT
                     </span>
                     <span
                       style={{
-                        fontSize: "9.5px",
-                        fontWeight: "700",
+                        fontFamily: "'JetBrains Mono', monospace",
+                        fontSize: "9px",
+                        fontWeight: "600",
                         padding: "1px 5px",
                         borderRadius: "4px",
-                        backgroundColor: "rgba(249, 115, 22, 0.2)",
-                        color: "#FDBA74",
-                        border: "1px solid rgba(249, 115, 22, 0.35)",
+                        backgroundColor: "rgba(255, 90, 31, 0.16)",
+                        color: "#FF5A1F",
+                        border: "1px solid rgba(255, 90, 31, 0.35)",
                       }}
                     >
                       PRO
                     </span>
                   </div>
-                  <span style={{ fontSize: "10.5px", color: "#9CA3AF", fontWeight: "500" }}>Industrial IoT Suite</span>
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "9.5px", color: "#8E95A2", letterSpacing: "0.08em" }}>
+                    TELEMETRY // OS
+                  </span>
                 </div>
               </Link>
             )}
@@ -490,14 +506,15 @@ export default function DashboardShell({
                 style={{
                   width: "100%",
                   height: "36px",
-                  borderRadius: "8px",
-                  backgroundColor: "#1F2937",
-                  border: "1px solid #273244",
+                  borderRadius: "4px",
+                  backgroundColor: "#22262E",
+                  border: "1px solid #2A2E37",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#FDBA74",
+                  color: "#FF5A1F",
                   cursor: "pointer",
+                  fontFamily: "'JetBrains Mono', monospace",
                   fontWeight: "700",
                   fontSize: "12px",
                 }}
@@ -520,9 +537,9 @@ export default function DashboardShell({
                     alignItems: "center",
                     justifyContent: "space-between",
                     padding: "7px 10px",
-                    borderRadius: "8px",
-                    backgroundColor: "#1F2937",
-                    border: `1px solid ${wsDropdownOpen ? "#F97316" : "#273244"}`,
+                    borderRadius: "4px",
+                    backgroundColor: "#22262E",
+                    border: `1px solid ${wsDropdownOpen ? "#FF5A1F" : "#2A2E37"}`,
                     cursor: "pointer",
                     textAlign: "left",
                     transition: "all 0.15s ease",
@@ -1379,13 +1396,14 @@ export default function DashboardShell({
                 style={{
                   width: "30px",
                   height: "30px",
-                  borderRadius: "7px",
-                  backgroundColor: "#1F2937",
-                  border: "1px solid #273244",
-                  color: "#FDBA74",
+                  borderRadius: "4px",
+                  backgroundColor: "#22262E",
+                  border: "1px solid #2A2E37",
+                  color: "#FF5A1F",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
+                  fontFamily: "'JetBrains Mono', monospace",
                   fontSize: "11.5px",
                   fontWeight: "700",
                   flexShrink: 0,
@@ -1429,11 +1447,12 @@ export default function DashboardShell({
         style={{
           marginLeft: `${sidebarWidth}px`,
           flex: 1,
+          minWidth: 0,
           minHeight: "100vh",
           display: "flex",
           flexDirection: "column",
           transition: "margin-left 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
-          backgroundColor: "#F5F7FA",
+          backgroundColor: "transparent",
         }}
       >
         {/* Top Navigation Bar */}
@@ -1444,13 +1463,13 @@ export default function DashboardShell({
             position: "sticky",
             top: 0,
             zIndex: 90,
-            backgroundColor: "#FFFFFF",
-            borderBottom: "1px solid #E2E8F0",
+            backgroundColor: "#FBFAF6",
+            borderBottom: "1px solid #DDD8CE",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             padding: "0 24px",
-            boxShadow: "0 1px 3px rgba(15, 23, 42, 0.03)",
+            boxShadow: "none",
           }}
         >
           {/* Left: Mobile Hamburger & Breadcrumbs & Workspace Switcher */}
@@ -1461,10 +1480,10 @@ export default function DashboardShell({
               className="shell-hamburger-btn"
               onClick={() => setMobileMenuOpen(true)}
               style={{
-                background: "#F8FAFC",
-                border: "1px solid #E2E8F0",
-                borderRadius: "6px",
-                color: "#334155",
+                background: "#EFECE4",
+                border: "1px solid #DDD8CE",
+                borderRadius: "4px",
+                color: "#16181D",
                 cursor: "pointer",
                 padding: "6px",
                 display: "none",
@@ -1482,13 +1501,13 @@ export default function DashboardShell({
               style={{
                 fontSize: "13px",
                 fontWeight: "600",
-                color: "#64748B",
+                color: "#5B616E",
                 textDecoration: "none",
               }}
             >
               ThingsNXT
             </Link>
-            <span className="shell-hide-mobile" style={{ color: "#CBD5E1", fontSize: "12px" }}>/</span>
+            <span className="shell-hide-mobile" style={{ color: "#C8C2B6", fontSize: "12px" }}>/</span>
 
             {/* Workspace Selector Button */}
             <button
@@ -1499,17 +1518,17 @@ export default function DashboardShell({
                 alignItems: "center",
                 gap: "6px",
                 padding: "5px 10px",
-                borderRadius: "6px",
-                backgroundColor: "#F8FAFC",
-                border: "1px solid #E2E8F0",
-                color: "#0F172A",
+                borderRadius: "4px",
+                backgroundColor: "#EFECE4",
+                border: "1px solid #DDD8CE",
+                color: "#16181D",
                 fontSize: "12.5px",
                 fontWeight: "600",
                 cursor: "pointer",
               }}
               title="Click to view & switch workspaces"
             >
-              <Folder size={13} color="#F97316" />
+              <Folder size={13} color="#FF5A1F" />
               <span>{currentWsName || wsId}</span>
               <ChevronDown size={12} color="#64748B" />
             </button>
@@ -1662,7 +1681,7 @@ export default function DashboardShell({
           </div>
         </header>
 
-        {/* Page Content Container (#F5F7FA) */}
+        {/* Page Content Container (Transparent over #F2EFE8 telemetry grid) */}
         <main
           className="shell-content"
           style={{
@@ -1671,7 +1690,7 @@ export default function DashboardShell({
             maxWidth: "1600px",
             width: "100%",
             margin: "0 auto",
-            backgroundColor: "#F5F7FA",
+            backgroundColor: "transparent",
           }}
         >
           {children}

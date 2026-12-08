@@ -70,10 +70,10 @@ export default function ProfileModal({
         style={{
           width: "100%",
           maxWidth: "580px",
-          backgroundColor: "#FFFFFF",
-          border: "1px solid #E2E8F0",
-          borderRadius: "12px",
-          boxShadow: "0 20px 40px rgba(15, 23, 42, 0.15)",
+          backgroundColor: "#FBFAF6",
+          border: "1px solid #DDD8CE",
+          borderRadius: "4px",
+          boxShadow: "none",
           display: "flex",
           flexDirection: "column",
           maxHeight: "85vh",
@@ -85,7 +85,7 @@ export default function ProfileModal({
         <div
           style={{
             padding: "18px 24px",
-            borderBottom: "1px solid #E2E8F0",
+            borderBottom: "1px solid #DDD8CE",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -96,22 +96,22 @@ export default function ProfileModal({
               style={{
                 width: "36px",
                 height: "36px",
-                borderRadius: "8px",
-                backgroundColor: "#FFF7ED",
-                border: "1px solid #FFEDD5",
+                borderRadius: "4px",
+                backgroundColor: "rgba(255, 90, 31, 0.12)",
+                border: "1px solid rgba(255, 90, 31, 0.30)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#EA580C",
+                color: "#FF5A1F",
               }}
             >
               <User size={18} />
             </div>
             <div>
-              <h2 style={{ fontSize: "16px", fontWeight: "700", color: "#0F172A", margin: 0 }}>
+              <h2 style={{ fontSize: "16px", fontWeight: "700", color: "#16181D", margin: 0 }}>
                 Operator Profile & Clearance
               </h2>
-              <p style={{ fontSize: "12px", color: "#64748B", margin: "2px 0 0" }}>
+              <p style={{ fontSize: "12px", color: "#5B616E", margin: "2px 0 0" }}>
                 Identity details, access level, and multi-tenant partition assignments.
               </p>
             </div>
@@ -123,7 +123,7 @@ export default function ProfileModal({
             style={{
               background: "transparent",
               border: "none",
-              color: "#64748B",
+              color: "#5B616E",
               cursor: "pointer",
               padding: "4px",
               borderRadius: "4px",
@@ -142,16 +142,16 @@ export default function ProfileModal({
               alignItems: "center",
               gap: "16px",
               padding: "18px",
-              borderRadius: "8px",
-              backgroundColor: "#F8FAFC",
-              border: "1px solid #E2E8F0",
+              borderRadius: "4px",
+              backgroundColor: "#EFECE4",
+              border: "1px solid #DDD8CE",
             }}
           >
             <div
               style={{
                 width: "52px",
                 height: "52px",
-                borderRadius: "10px",
+                borderRadius: "4px",
                 backgroundColor: "#111827",
                 color: "#FDBA74",
                 display: "flex",
@@ -159,7 +159,7 @@ export default function ProfileModal({
                 justifyContent: "center",
                 fontSize: "18px",
                 fontWeight: "800",
-                boxShadow: "0 2px 8px rgba(15, 23, 42, 0.15)",
+                boxShadow: "none",
                 flexShrink: 0,
               }}
             >
@@ -168,7 +168,7 @@ export default function ProfileModal({
 
             <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <span style={{ fontSize: "16px", fontWeight: "800", color: "#0F172A" }}>
+                <span style={{ fontSize: "16px", fontWeight: "800", color: "#16181D" }}>
                   {displayName}
                 </span>
                 <span
@@ -177,16 +177,16 @@ export default function ProfileModal({
                     fontWeight: "700",
                     padding: "2px 7px",
                     borderRadius: "4px",
-                    backgroundColor: isAdmin ? "#F3E8FF" : "#FFF7ED",
-                    color: isAdmin ? "#7E22CE" : "#EA580C",
-                    border: `1px solid ${isAdmin ? "#E9D5FF" : "#FFEDD5"}`,
+                    backgroundColor: isAdmin ? "#F3E8FF" : "rgba(255, 90, 31, 0.12)",
+                    color: isAdmin ? "#7E22CE" : "#FF5A1F",
+                    border: `1px solid ${isAdmin ? "#E9D5FF" : "rgba(255, 90, 31, 0.30)"}`,
                     textTransform: "uppercase",
                   }}
                 >
                   {isAdmin ? "Super Administrator" : `${role} Clearance`}
                 </span>
               </div>
-              <span style={{ fontSize: "12px", color: "#64748B" }}>@{username}</span>
+              <span style={{ fontSize: "12px", color: "#5B616E" }}>@{username}</span>
             </div>
           </div>
 
@@ -201,20 +201,20 @@ export default function ProfileModal({
             <div
               style={{
                 padding: "14px",
-                borderRadius: "8px",
-                backgroundColor: "#F8FAFC",
-                border: "1px solid #E2E8F0",
+                borderRadius: "4px",
+                backgroundColor: "#EFECE4",
+                border: "1px solid #DDD8CE",
                 display: "flex",
                 flexDirection: "column",
                 gap: "4px",
               }}
             >
-              <span style={{ fontSize: "11px", fontWeight: "600", color: "#64748B", textTransform: "uppercase" }}>
+              <span style={{ fontSize: "11px", fontWeight: "600", color: "#5B616E", textTransform: "uppercase" }}>
                 Email Address
               </span>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                <Mail size={13} color="#64748B" />
-                <span style={{ fontSize: "12.5px", color: "#0F172A", fontFamily: "monospace", fontWeight: "600" }}>
+                <Mail size={13} color="#5B616E" />
+                <span style={{ fontSize: "12.5px", color: "#16181D", fontFamily: "'JetBrains Mono', monospace", fontWeight: "600" }}>
                   {email}
                 </span>
               </div>
@@ -223,20 +223,20 @@ export default function ProfileModal({
             <div
               style={{
                 padding: "14px",
-                borderRadius: "8px",
-                backgroundColor: "#F8FAFC",
-                border: "1px solid #E2E8F0",
+                borderRadius: "4px",
+                backgroundColor: "#EFECE4",
+                border: "1px solid #DDD8CE",
                 display: "flex",
                 flexDirection: "column",
                 gap: "4px",
               }}
             >
-              <span style={{ fontSize: "11px", fontWeight: "600", color: "#64748B", textTransform: "uppercase" }}>
+              <span style={{ fontSize: "11px", fontWeight: "600", color: "#5B616E", textTransform: "uppercase" }}>
                 Account User ID
               </span>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                <Key size={13} color="#64748B" />
-                <span style={{ fontSize: "12.5px", color: "#EA580C", fontFamily: "monospace", fontWeight: "600" }}>
+                <Key size={13} color="#5B616E" />
+                <span style={{ fontSize: "12.5px", color: "#FF5A1F", fontFamily: "'JetBrains Mono', monospace", fontWeight: "600" }}>
                   {String(userId).slice(0, 16)}...
                 </span>
               </div>
@@ -245,15 +245,15 @@ export default function ProfileModal({
             <div
               style={{
                 padding: "14px",
-                borderRadius: "8px",
-                backgroundColor: "#F8FAFC",
-                border: "1px solid #E2E8F0",
+                borderRadius: "4px",
+                backgroundColor: "#EFECE4",
+                border: "1px solid #DDD8CE",
                 display: "flex",
                 flexDirection: "column",
                 gap: "4px",
               }}
             >
-              <span style={{ fontSize: "11px", fontWeight: "600", color: "#64748B", textTransform: "uppercase" }}>
+              <span style={{ fontSize: "11px", fontWeight: "600", color: "#5B616E", textTransform: "uppercase" }}>
                 Active Session
               </span>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -267,20 +267,20 @@ export default function ProfileModal({
             <div
               style={{
                 padding: "14px",
-                borderRadius: "8px",
-                backgroundColor: "#F8FAFC",
-                border: "1px solid #E2E8F0",
+                borderRadius: "4px",
+                backgroundColor: "#EFECE4",
+                border: "1px solid #DDD8CE",
                 display: "flex",
                 flexDirection: "column",
                 gap: "4px",
               }}
             >
-              <span style={{ fontSize: "11px", fontWeight: "600", color: "#64748B", textTransform: "uppercase" }}>
+              <span style={{ fontSize: "11px", fontWeight: "600", color: "#5B616E", textTransform: "uppercase" }}>
                 Member Since
               </span>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                <Clock size={13} color="#64748B" />
-                <span style={{ fontSize: "12.5px", color: "#334155", fontWeight: "600" }}>
+                <Clock size={13} color="#5B616E" />
+                <span style={{ fontSize: "12.5px", color: "#16181D", fontWeight: "600" }}>
                   {createdAt}
                 </span>
               </div>
@@ -291,9 +291,9 @@ export default function ProfileModal({
           <div
             style={{
               padding: "12px 16px",
-              borderRadius: "8px",
-              backgroundColor: pinnedInfo ? "#FFF7ED" : "#F8FAFC",
-              border: `1px solid ${pinnedInfo ? "#FFEDD5" : "#E2E8F0"}`,
+              borderRadius: "4px",
+              backgroundColor: pinnedInfo ? "rgba(255, 90, 31, 0.12)" : "#EFECE4",
+              border: `1px solid ${pinnedInfo ? "rgba(255, 90, 31, 0.30)" : "#DDD8CE"}`,
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -305,21 +305,21 @@ export default function ProfileModal({
                 style={{
                   width: "32px",
                   height: "32px",
-                  borderRadius: "6px",
-                  backgroundColor: pinnedInfo ? "#EA580C" : "#E2E8F0",
-                  color: pinnedInfo ? "#FFFFFF" : "#64748B",
+                  borderRadius: "4px",
+                  backgroundColor: pinnedInfo ? "#FF5A1F" : "#DDD8CE",
+                  color: pinnedInfo ? "#FBFAF6" : "#5B616E",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <Pin size={15} color={pinnedInfo ? "#FFFFFF" : "#64748B"} />
+                <Pin size={15} color={pinnedInfo ? "#FBFAF6" : "#5B616E"} />
               </div>
               <div>
-                <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748B", textTransform: "uppercase" }}>
+                <span style={{ fontSize: "11px", fontWeight: "700", color: "#5B616E", textTransform: "uppercase" }}>
                   Default Login Dashboard
                 </span>
-                <div style={{ fontSize: "13px", fontWeight: "700", color: "#0F172A" }}>
+                <div style={{ fontSize: "13px", fontWeight: "700", color: "#16181D" }}>
                   {pinnedInfo ? pinnedInfo.name : "None (Displays dashboard gallery)"}
                 </div>
               </div>
@@ -340,7 +340,7 @@ export default function ProfileModal({
                   padding: "5px 12px",
                   borderRadius: "5px",
                   border: "1px solid #FDBA74",
-                  backgroundColor: "#FFFFFF",
+                  backgroundColor: "#FBFAF6",
                   color: "#9A3412",
                   fontSize: "11.5px",
                   fontWeight: "600",
@@ -355,23 +355,23 @@ export default function ProfileModal({
           {/* Assigned Workspaces Section */}
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontSize: "12px", fontWeight: "700", color: "#0F172A", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+              <span style={{ fontSize: "12px", fontWeight: "700", color: "#16181D", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                 Assigned Tenant Workspaces ({workspaces.length})
               </span>
             </div>
 
             <div
               style={{
-                borderRadius: "8px",
-                border: "1px solid #E2E8F0",
-                backgroundColor: "#F8FAFC",
+                borderRadius: "4px",
+                border: "1px solid #DDD8CE",
+                backgroundColor: "#EFECE4",
                 overflow: "hidden",
                 maxHeight: "180px",
                 overflowY: "auto",
               }}
             >
               {workspaces.length === 0 ? (
-                <div style={{ padding: "16px", textAlign: "center", color: "#64748B", fontSize: "12px" }}>
+                <div style={{ padding: "16px", textAlign: "center", color: "#5B616E", fontSize: "12px" }}>
                   No isolated workspaces configured for this account.
                 </div>
               ) : (
@@ -385,7 +385,7 @@ export default function ProfileModal({
                       key={id}
                       style={{
                         padding: "10px 14px",
-                        borderBottom: "1px solid #E2E8F0",
+                        borderBottom: "1px solid #DDD8CE",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
@@ -393,9 +393,9 @@ export default function ProfileModal({
                       }}
                     >
                       <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                        <Folder size={14} color="#EA580C" />
-                        <span style={{ fontWeight: "600", color: "#0F172A" }}>{name}</span>
-                        <span style={{ color: "#64748B", fontFamily: "monospace", fontSize: "11px" }}>({id})</span>
+                        <Folder size={14} color="#FF5A1F" />
+                        <span style={{ fontWeight: "600", color: "#16181D" }}>{name}</span>
+                        <span style={{ color: "#5B616E", fontFamily: "'JetBrains Mono', monospace", fontSize: "11px" }}>({id})</span>
                       </div>
                       <span
                         style={{
@@ -403,9 +403,9 @@ export default function ProfileModal({
                           fontWeight: "700",
                           padding: "2px 7px",
                           borderRadius: "4px",
-                          backgroundColor: "#FFF7ED",
-                          color: "#EA580C",
-                          border: "1px solid #FFEDD5",
+                          backgroundColor: "rgba(255, 90, 31, 0.12)",
+                          color: "#FF5A1F",
+                          border: "1px solid rgba(255, 90, 31, 0.30)",
                           textTransform: "capitalize",
                         }}
                       >
@@ -423,8 +423,8 @@ export default function ProfileModal({
         <div
           style={{
             padding: "14px 24px",
-            borderTop: "1px solid #E2E8F0",
-            backgroundColor: "#F8FAFC",
+            borderTop: "1px solid #DDD8CE",
+            backgroundColor: "#EFECE4",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -438,7 +438,7 @@ export default function ProfileModal({
               alignItems: "center",
               gap: "6px",
               padding: "7px 14px",
-              borderRadius: "6px",
+              borderRadius: "4px",
               backgroundColor: "#FEF2F2",
               border: "1px solid #FECACA",
               color: "#DC2626",
@@ -456,10 +456,10 @@ export default function ProfileModal({
             onClick={onClose}
             style={{
               padding: "7px 16px",
-              borderRadius: "6px",
-              backgroundColor: "#0F172A",
-              border: "1px solid #0F172A",
-              color: "#FFFFFF",
+              borderRadius: "4px",
+              backgroundColor: "#16181D",
+              border: "1px solid #16181D",
+              color: "#FBFAF6",
               fontSize: "12px",
               fontWeight: "600",
               cursor: "pointer",

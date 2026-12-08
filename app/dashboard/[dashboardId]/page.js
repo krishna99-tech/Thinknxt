@@ -138,7 +138,14 @@ export default function WorkspaceDashboardViewerPage({ params }) {
   const fetchDashboard = useCallback(async (isSilent = false) => {
     if (!isSilent) setRefreshing(true);
     try {
-      const res = await api.get(`/admin/workspaces/${wsId}/dashboards/${dashboardId}`);
+      let res;
+      try {
+        res = await api.get(`/admin/workspaces/${wsId}/dashboards/${dashboardId}`);
+      } catch (primaryErr) {
+        const status = primaryErr?.response?.status;
+        if (status === 401) throw primaryErr;
+        res = await api.get(`/workspaces/${wsId}/dashboards/${dashboardId}`);
+      }
       setDashboard(res.data);
       setLastUpdated(new Date());
       setError("");
@@ -369,8 +376,8 @@ export default function WorkspaceDashboardViewerPage({ params }) {
           justifyContent: "center",
           alignItems: "center",
           minHeight: "100vh",
-          backgroundColor: "#F5F7FA",
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
+          backgroundColor: "#F2EFE8",
+          fontFamily: "'Space Grotesk', sans-serif",
         }}
       >
         <div style={{ textAlign: "center", padding: "40px" }}>
@@ -378,15 +385,15 @@ export default function WorkspaceDashboardViewerPage({ params }) {
             style={{
               width: "36px",
               height: "36px",
-              border: "3px solid #E2E8F0",
-              borderTopColor: "#F97316",
+              border: "3px solid #DDD8CE",
+              borderTopColor: "#FF5A1F",
               borderRadius: "50%",
               animation: "spin 0.8s linear infinite",
               margin: "0 auto 16px",
             }}
           />
           <style>{`@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}</style>
-          <p style={{ color: "#64748B", fontSize: "13px", fontWeight: "600", fontFamily: "monospace" }}>
+          <p style={{ color: "#5B616E", fontSize: "13px", fontWeight: "600", fontFamily: "'JetBrains Mono', monospace" }}>
             CONNECTING TO TELEMETRY STREAM...
           </p>
         </div>
@@ -408,20 +415,20 @@ export default function WorkspaceDashboardViewerPage({ params }) {
           style={{
             maxWidth: "500px",
             margin: "60px auto",
-            backgroundColor: "#FFFFFF",
+            backgroundColor: "#FBFAF6",
             padding: "36px 30px",
-            borderRadius: "12px",
+            borderRadius: "4px",
             border: "1px solid #FECACA",
             borderTop: "4px solid #DC2626",
-            boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+            boxShadow: "none",
             textAlign: "center",
           }}
         >
           <AlertTriangle size={36} color="#DC2626" style={{ marginBottom: "12px" }} />
-          <h2 style={{ fontSize: "18px", fontWeight: "700", color: "#0F172A", margin: "0 0 8px 0" }}>
+          <h2 style={{ fontSize: "18px", fontWeight: "700", color: "#16181D", margin: "0 0 8px 0" }}>
             Unable to Load Dashboard
           </h2>
-          <p style={{ color: "#64748B", fontSize: "13px", lineHeight: "1.5", margin: "0 0 20px 0" }}>
+          <p style={{ color: "#5B616E", fontSize: "13px", lineHeight: "1.5", margin: "0 0 20px 0" }}>
             {error}
           </p>
           <Link
@@ -429,11 +436,11 @@ export default function WorkspaceDashboardViewerPage({ params }) {
             style={{
               display: "inline-flex",
               padding: "8px 18px",
-              backgroundColor: "#F97316",
-              color: "#FFFFFF",
+              backgroundColor: "#FF5A1F",
+              color: "#FBFAF6",
               fontWeight: "700",
               fontSize: "12.5px",
-              borderRadius: "6px",
+              borderRadius: "4px",
               textDecoration: "none",
             }}
           >
@@ -470,10 +477,10 @@ export default function WorkspaceDashboardViewerPage({ params }) {
               alignItems: "center",
               gap: "6px",
               padding: "6px 12px",
-              borderRadius: "6px",
-              backgroundColor: isPinned ? "#FFF7ED" : "#F8FAFC",
-              color: isPinned ? "#EA580C" : "#64748B",
-              border: `1px solid ${isPinned ? "#FDBA74" : "#E2E8F0"}`,
+              borderRadius: "4px",
+              backgroundColor: isPinned ? "rgba(255, 90, 31, 0.12)" : "#EFECE4",
+              color: isPinned ? "#FF5A1F" : "#5B616E",
+              border: `1px solid ${isPinned ? "#FDBA74" : "#DDD8CE"}`,
               fontSize: "11.5px",
               fontWeight: "600",
               cursor: "pointer",
@@ -481,7 +488,7 @@ export default function WorkspaceDashboardViewerPage({ params }) {
             }}
             title={isPinned ? "Unpin (Currently opens automatically on login)" : "Pin as default landing page on login"}
           >
-            <Pin size={12} color={isPinned ? "#EA580C" : "#64748B"} />
+            <Pin size={12} color={isPinned ? "#FF5A1F" : "#5B616E"} />
             <span>{pinLoading ? "Saving..." : isPinned ? "Pinned on Login" : "Pin to Login"}</span>
           </button>
 
@@ -494,10 +501,10 @@ export default function WorkspaceDashboardViewerPage({ params }) {
               alignItems: "center",
               gap: "5px",
               padding: "6px 12px",
-              borderRadius: "6px",
-              backgroundColor: autoRefresh ? "#FFF7ED" : "#F8FAFC",
-              color: autoRefresh ? "#EA580C" : "#64748B",
-              border: `1px solid ${autoRefresh ? "#FFEDD5" : "#E2E8F0"}`,
+              borderRadius: "4px",
+              backgroundColor: autoRefresh ? "rgba(255, 90, 31, 0.12)" : "#EFECE4",
+              color: autoRefresh ? "#FF5A1F" : "#5B616E",
+              border: `1px solid ${autoRefresh ? "rgba(255, 90, 31, 0.30)" : "#DDD8CE"}`,
               fontSize: "11.5px",
               fontWeight: "600",
               cursor: "pointer",
@@ -516,10 +523,10 @@ export default function WorkspaceDashboardViewerPage({ params }) {
               alignItems: "center",
               gap: "5px",
               padding: "6px 12px",
-              borderRadius: "6px",
-              backgroundColor: "#F8FAFC",
-              color: "#334155",
-              border: "1px solid #E2E8F0",
+              borderRadius: "4px",
+              backgroundColor: "#EFECE4",
+              color: "#16181D",
+              border: "1px solid #DDD8CE",
               fontSize: "11.5px",
               fontWeight: "600",
               cursor: refreshing ? "not-allowed" : "pointer",
@@ -538,10 +545,10 @@ export default function WorkspaceDashboardViewerPage({ params }) {
               alignItems: "center",
               gap: "5px",
               padding: "6px 12px",
-              borderRadius: "6px",
-              backgroundColor: "#F8FAFC",
-              color: "#64748B",
-              border: "1px solid #E2E8F0",
+              borderRadius: "4px",
+              backgroundColor: "#EFECE4",
+              color: "#5B616E",
+              border: "1px solid #DDD8CE",
               fontSize: "11.5px",
               fontWeight: "600",
               textDecoration: "none",
@@ -559,7 +566,7 @@ export default function WorkspaceDashboardViewerPage({ params }) {
             style={{
               backgroundColor: "#ECFDF5",
               border: "1px solid #A7F3D0",
-              borderRadius: "8px",
+              borderRadius: "4px",
               padding: "12px 18px",
               color: "#059669",
               fontSize: "12.5px",
@@ -567,7 +574,7 @@ export default function WorkspaceDashboardViewerPage({ params }) {
               display: "flex",
               alignItems: "center",
               gap: "8px",
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+              boxShadow: "none",
             }}
           >
             <CheckCircle2 size={16} color="#059669" />
@@ -581,7 +588,7 @@ export default function WorkspaceDashboardViewerPage({ params }) {
             style={{
               backgroundColor: downlinkFeedback.type === "success" ? "#ECFDF5" : "#FEF2F2",
               border: `1px solid ${downlinkFeedback.type === "success" ? "#A7F3D0" : "#FECACA"}`,
-              borderRadius: "8px",
+              borderRadius: "4px",
               padding: "12px 18px",
               color: downlinkFeedback.type === "success" ? "#059669" : "#DC2626",
               fontSize: "12.5px",
@@ -589,7 +596,7 @@ export default function WorkspaceDashboardViewerPage({ params }) {
               display: "flex",
               alignItems: "center",
               gap: "8px",
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+              boxShadow: "none",
             }}
           >
             {downlinkFeedback.type === "success" ? <CheckCircle2 size={16} /> : <AlertTriangle size={16} />}
@@ -597,20 +604,20 @@ export default function WorkspaceDashboardViewerPage({ params }) {
           </div>
         )}
 
-        {/* Executive Dashboard Context Banner (#FFFFFF, border #E2E8F0) */}
+        {/* Executive Dashboard Context Banner (#FBFAF6, border #DDD8CE) */}
         <section
           style={{
-            backgroundColor: "#FFFFFF",
-            border: "1px solid #E2E8F0",
-            borderLeft: "4px solid #F97316",
-            borderRadius: "12px",
+            backgroundColor: "#FBFAF6",
+            border: "1px solid #DDD8CE",
+            borderLeft: "4px solid #FF5A1F",
+            borderRadius: "4px",
             padding: "20px 24px",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
             flexWrap: "wrap",
             gap: "18px",
-            boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+            boxShadow: "none",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
@@ -618,13 +625,13 @@ export default function WorkspaceDashboardViewerPage({ params }) {
               style={{
                 width: "42px",
                 height: "42px",
-                borderRadius: "8px",
-                backgroundColor: "#FFF7ED",
-                border: "1px solid #FFEDD5",
+                borderRadius: "4px",
+                backgroundColor: "rgba(255, 90, 31, 0.12)",
+                border: "1px solid rgba(255, 90, 31, 0.30)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#EA580C",
+                color: "#FF5A1F",
                 flexShrink: 0,
               }}
             >
@@ -633,25 +640,25 @@ export default function WorkspaceDashboardViewerPage({ params }) {
 
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", marginBottom: "4px" }}>
-                <h1 style={{ fontSize: "20px", fontWeight: "800", color: "#0F172A", margin: 0, letterSpacing: "-0.01em" }}>
+                <h1 style={{ fontSize: "20px", fontWeight: "800", color: "#16181D", margin: 0, letterSpacing: "-0.01em" }}>
                   {dashboard?.name || "Telemetry Viewer"}
                 </h1>
                 <span
                   style={{
                     fontSize: "11px",
                     fontWeight: "700",
-                    fontFamily: "monospace",
+                    fontFamily: "'JetBrains Mono', monospace",
                     padding: "3px 10px",
                     borderRadius: "9999px",
-                    backgroundColor: "#FFF7ED",
-                    color: "#EA580C",
-                    border: "1px solid #FFEDD5",
+                    backgroundColor: "rgba(255, 90, 31, 0.12)",
+                    color: "#FF5A1F",
+                    border: "1px solid rgba(255, 90, 31, 0.30)",
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "6px",
                   }}
                 >
-                  <span style={{ width: "5px", height: "5px", borderRadius: "50%", backgroundColor: "#F97316" }} />
+                  <span style={{ width: "5px", height: "5px", borderRadius: "50%", backgroundColor: "#FF5A1F" }} />
                   TENANT: {wsId}
                 </span>
 
@@ -662,15 +669,15 @@ export default function WorkspaceDashboardViewerPage({ params }) {
                       fontWeight: "700",
                       padding: "3px 10px",
                       borderRadius: "9999px",
-                      backgroundColor: "#FFF7ED",
-                      color: "#EA580C",
-                      border: "1px solid #FFEDD5",
+                      backgroundColor: "rgba(255, 90, 31, 0.12)",
+                      color: "#FF5A1F",
+                      border: "1px solid rgba(255, 90, 31, 0.30)",
                       display: "inline-flex",
                       alignItems: "center",
                       gap: "5px",
                     }}
                   >
-                    <Pin size={11} color="#EA580C" />
+                    <Pin size={11} color="#FF5A1F" />
                     LOGIN LANDING PAGE
                   </span>
                 )}
@@ -693,7 +700,7 @@ export default function WorkspaceDashboardViewerPage({ params }) {
                   Active Viewer
                 </span>
               </div>
-              <p style={{ fontSize: "13px", color: "#64748B", margin: 0, lineHeight: "1.5" }}>
+              <p style={{ fontSize: "13px", color: "#5B616E", margin: 0, lineHeight: "1.5" }}>
                 {dashboard?.description || "Real-time hardware telemetry visualization and remote actuator dispatch."}
               </p>
             </div>
@@ -709,9 +716,9 @@ export default function WorkspaceDashboardViewerPage({ params }) {
                 alignItems: "center",
                 gap: "6px",
                 padding: "8px 16px",
-                borderRadius: "6px",
+                borderRadius: "4px",
                 backgroundColor: "rgba(249, 115, 22, 0.1)",
-                color: "#EA580C",
+                color: "#FF5A1F",
                 border: "1px solid rgba(249, 115, 22, 0.3)",
                 fontSize: "12px",
                 fontWeight: "600",
@@ -744,66 +751,66 @@ export default function WorkspaceDashboardViewerPage({ params }) {
         })()}
 
         {/* ──────────────────────────────────────────────────────────
-            KPI SUMMARY ROW (#FFFFFF cards, #E2E8F0 borders)
+            KPI SUMMARY ROW (#FBFAF6 cards, #DDD8CE borders)
             ────────────────────────────────────────────────────────── */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
             gap: "14px",
           }}
         >
-          <div style={{ backgroundColor: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: "12px", padding: "16px 20px", boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)" }}>
-            <span style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748B", textTransform: "uppercase" }}>Configured Widgets</span>
-            <div style={{ fontSize: "24px", fontWeight: "800", color: "#0F172A", fontFamily: "monospace", marginTop: "2px" }}>
+          <div style={{ backgroundColor: "#FBFAF6", border: "1px solid #DDD8CE", borderRadius: "4px", padding: "16px 20px", boxShadow: "none" }}>
+            <span style={{ fontSize: "11.5px", fontWeight: "700", color: "#5B616E", textTransform: "uppercase" }}>Configured Widgets</span>
+            <div style={{ fontSize: "24px", fontWeight: "800", color: "#16181D", fontFamily: "'JetBrains Mono', monospace", marginTop: "2px" }}>
               {widgets.length}
             </div>
           </div>
 
-          <div style={{ backgroundColor: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: "12px", padding: "16px 20px", boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)" }}>
-            <span style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748B", textTransform: "uppercase" }}>Online Nodes</span>
-            <div style={{ fontSize: "24px", fontWeight: "800", color: "#0F172A", fontFamily: "monospace", marginTop: "2px" }}>
+          <div style={{ backgroundColor: "#FBFAF6", border: "1px solid #DDD8CE", borderRadius: "4px", padding: "16px 20px", boxShadow: "none" }}>
+            <span style={{ fontSize: "11.5px", fontWeight: "700", color: "#5B616E", textTransform: "uppercase" }}>Online Nodes</span>
+            <div style={{ fontSize: "24px", fontWeight: "800", color: "#16181D", fontFamily: "'JetBrains Mono', monospace", marginTop: "2px" }}>
               {onlineDevicesCount}
             </div>
           </div>
 
-          <div style={{ backgroundColor: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: "12px", padding: "16px 20px", boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)" }}>
-            <span style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748B", textTransform: "uppercase" }}>Fastify WS Gateway</span>
-            <div style={{ fontSize: "24px", fontWeight: "800", color: "#EA580C", fontFamily: "monospace", marginTop: "2px" }}>
+          <div style={{ backgroundColor: "#FBFAF6", border: "1px solid #DDD8CE", borderRadius: "4px", padding: "16px 20px", boxShadow: "none" }}>
+            <span style={{ fontSize: "11.5px", fontWeight: "700", color: "#5B616E", textTransform: "uppercase" }}>Fastify WS Gateway</span>
+            <div style={{ fontSize: "24px", fontWeight: "800", color: "#FF5A1F", fontFamily: "'JetBrains Mono', monospace", marginTop: "2px" }}>
               Port 4001
             </div>
           </div>
 
-          <div style={{ backgroundColor: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: "12px", padding: "16px 20px", boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)" }}>
-            <span style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748B", textTransform: "uppercase" }}>MQTT Broker</span>
-            <div style={{ fontSize: "24px", fontWeight: "800", color: "#0284C7", fontFamily: "monospace", marginTop: "2px" }}>
+          <div style={{ backgroundColor: "#FBFAF6", border: "1px solid #DDD8CE", borderRadius: "4px", padding: "16px 20px", boxShadow: "none" }}>
+            <span style={{ fontSize: "11.5px", fontWeight: "700", color: "#5B616E", textTransform: "uppercase" }}>MQTT Broker</span>
+            <div style={{ fontSize: "24px", fontWeight: "800", color: "#0284C7", fontFamily: "'JetBrains Mono', monospace", marginTop: "2px" }}>
               Port 1883
             </div>
           </div>
         </div>
 
         {/* ──────────────────────────────────────────────────────────
-            FULL-WIDTH RESPONSIVE WIDGETS GRID (#FFFFFF cards)
+            FULL-WIDTH RESPONSIVE WIDGETS GRID (#FBFAF6 cards)
             ────────────────────────────────────────────────────────── */}
         {widgets.length === 0 ? (
           <div
             style={{
-              backgroundColor: "#FFFFFF",
-              border: "1px solid #E2E8F0",
-              borderRadius: "12px",
+              backgroundColor: "#FBFAF6",
+              border: "1px solid #DDD8CE",
+              borderRadius: "4px",
               padding: "50px 24px",
               textAlign: "center",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+              boxShadow: "none",
             }}
           >
-            <Layers size={36} color="#CBD5E1" style={{ marginBottom: "12px" }} />
-            <h3 style={{ fontSize: "16px", fontWeight: "700", color: "#0F172A", margin: "0 0 6px 0" }}>
+            <Layers size={36} color="#C8C2B6" style={{ marginBottom: "12px" }} />
+            <h3 style={{ fontSize: "16px", fontWeight: "700", color: "#16181D", margin: "0 0 6px 0" }}>
               No Widgets Configured
             </h3>
-            <p style={{ color: "#64748B", fontSize: "12.5px", maxWidth: "440px", margin: "0 auto 18px", lineHeight: "1.5" }}>
+            <p style={{ color: "#5B616E", fontSize: "12.5px", maxWidth: "440px", margin: "0 auto 18px", lineHeight: "1.5" }}>
               This dashboard is waiting for metrics. Add gauges, sparklines, and interactive switch actuators in the Admin Console.
             </p>
             <a
@@ -815,11 +822,11 @@ export default function WorkspaceDashboardViewerPage({ params }) {
                 alignItems: "center",
                 gap: "6px",
                 padding: "8px 18px",
-                backgroundColor: "#F97316",
-                color: "#FFFFFF",
+                backgroundColor: "#FF5A1F",
+                color: "#FBFAF6",
                 fontWeight: "700",
                 fontSize: "12px",
-                borderRadius: "6px",
+                borderRadius: "4px",
                 textDecoration: "none",
               }}
             >
