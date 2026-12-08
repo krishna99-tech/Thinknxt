@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { normalizeWorkspaceRole, resolveWorkspaceLogoUrl } from "../../lib/api";
 import { Folder, Search, CheckCircle2, ArrowUpRight, XCircle, ShieldCheck, ExternalLink, Plus } from "../common/Icons";
 
 export default function WorkspacesModal({
@@ -178,7 +179,8 @@ export default function WorkspacesModal({
             filtered.map((ws) => {
               const id = ws.workspace_id || ws.slug || ws.id;
               const name = ws.name || ws.slug || id;
-              const role = ws.role || (ws.owner_id ? "Member" : "Owner");
+              const role = normalizeWorkspaceRole(ws.role, Boolean(ws.is_owner));
+              const logo = resolveWorkspaceLogoUrl(ws.logo_url || ws.logoUrl || ws.logo);
               const isSelected = id === currentWsId;
 
               return (
@@ -208,9 +210,18 @@ export default function WorkspacesModal({
                         alignItems: "center",
                         justifyContent: "center",
                         color: isSelected ? "#FF5A1F" : "#5B616E",
+                        overflow: "hidden",
                       }}
                     >
-                      <Folder size={18} />
+                      {logo ? (
+                        <img
+                          src={logo}
+                          alt={name}
+                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                        />
+                      ) : (
+                        <Folder size={18} />
+                      )}
                     </div>
 
                     <div style={{ display: "flex", flexDirection: "column" }}>

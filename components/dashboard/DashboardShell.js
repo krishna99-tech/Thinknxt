@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import api from "../../lib/api";
+import api, { normalizeWorkspaceRole, resolveWorkspaceLogoUrl } from "../../lib/api";
 import { logout } from "../../lib/auth";
 import WorkspacesModal from "./WorkspacesModal";
 import ProfileModal from "./ProfileModal";
@@ -136,6 +136,16 @@ export default function DashboardShell({
     return name.toLowerCase().includes(wsSearch.toLowerCase());
   });
 
+  const activeWorkspace = workspaces.find(
+    (ws) => (ws.workspace_id || ws.slug || ws.id) === wsId
+  );
+  const activeWsLogo = resolveWorkspaceLogoUrl(
+    activeWorkspace?.logo_url || activeWorkspace?.logoUrl || activeWorkspace?.logo
+  );
+  const activeWsRole = normalizeWorkspaceRole(
+    activeWorkspace?.role,
+    Boolean(activeWorkspace?.is_owner)
+  );
   const wsMonogram = String(currentWsName || wsId || "W").charAt(0).toUpperCase();
 
   return (
@@ -356,7 +366,7 @@ export default function DashboardShell({
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
-          {/* ── A. Brand Header (Height 68px, subtle divider #273244) ── */}
+          {/* ── A. Brand Header (Height 68px, subtle divider #2A2E37) ── */}
           <div
             style={{
               padding: sidebarCollapsed ? "16px 12px" : "16px 16px",
@@ -410,7 +420,7 @@ export default function DashboardShell({
                   alignItems: "center",
                   gap: "10px",
                   textDecoration: "none",
-                  color: "#F9FAFB",
+                  color: "#FBFAF6",
                 }}
               >
                 <div
@@ -465,10 +475,10 @@ export default function DashboardShell({
                 style={{
                   background: "transparent",
                   border: "none",
-                  color: "#9CA3AF",
+                  color: "#8E95A2",
                   cursor: "pointer",
                   padding: "6px",
-                  borderRadius: "5px",
+                  borderRadius: "4px",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -487,7 +497,7 @@ export default function DashboardShell({
               style={{
                 background: "transparent",
                 border: "none",
-                color: "#9CA3AF",
+                color: "#8E95A2",
                 cursor: "pointer",
                 padding: "6px",
               }}
@@ -551,26 +561,35 @@ export default function DashboardShell({
                       style={{
                         width: "24px",
                         height: "24px",
-                        borderRadius: "6px",
-                        backgroundColor: "#111827",
-                        border: "1px solid #273244",
-                        color: "#FDBA74",
+                        borderRadius: "4px",
+                        backgroundColor: "#16181D",
+                        border: "1px solid #2A2E37",
+                        color: "#FF5A1F",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
                         fontSize: "11px",
                         fontWeight: "800",
                         flexShrink: 0,
+                        overflow: "hidden",
                       }}
                     >
-                      {wsMonogram}
+                      {activeWsLogo ? (
+                        <img
+                          src={activeWsLogo}
+                          alt={currentWsName || wsId}
+                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                        />
+                      ) : (
+                        wsMonogram
+                      )}
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", overflow: "hidden" }}>
                       <span
                         style={{
                           fontSize: "12px",
                           fontWeight: "600",
-                          color: "#F9FAFB",
+                          color: "#FBFAF6",
                           whiteSpace: "nowrap",
                           overflow: "hidden",
                           textOverflow: "ellipsis",
@@ -578,14 +597,14 @@ export default function DashboardShell({
                       >
                         {currentWsName || wsId}
                       </span>
-                      <span style={{ fontSize: "9.5px", color: "#9CA3AF", letterSpacing: "0.04em", textTransform: "uppercase" }}>
-                        TENANT: {wsId}
+                      <span style={{ fontSize: "9.5px", color: "#8E95A2", letterSpacing: "0.04em", textTransform: "uppercase" }}>
+                        {activeWsRole}: {wsId}
                       </span>
                     </div>
                   </div>
                   <ChevronDown
                     size={13}
-                    color="#9CA3AF"
+                    color="#8E95A2"
                     style={{
                       transform: wsDropdownOpen ? "rotate(180deg)" : "rotate(0deg)",
                       transition: "transform 0.15s ease",
@@ -602,10 +621,10 @@ export default function DashboardShell({
                       top: "calc(100% + 4px)",
                       left: "12px",
                       right: "12px",
-                      backgroundColor: "#1F2937",
-                      border: "1px solid #273244",
-                      borderRadius: "8px",
-                      boxShadow: "0 14px 30px rgba(0, 0, 0, 0.5)",
+                      backgroundColor: "#22262E",
+                      border: "1px solid #2A2E37",
+                      borderRadius: "4px",
+                      boxShadow: "none",
                       zIndex: 150,
                       overflow: "hidden",
                       display: "flex",
@@ -614,7 +633,7 @@ export default function DashboardShell({
                   >
                     {/* Search if multiple workspaces */}
                     {workspaces.length > 3 && (
-                      <div style={{ padding: "8px 10px", borderBottom: "1px solid #273244" }}>
+                      <div style={{ padding: "8px 10px", borderBottom: "1px solid #2A2E37" }}>
                         <input
                           type="text"
                           value={wsSearch}
@@ -623,10 +642,10 @@ export default function DashboardShell({
                           style={{
                             width: "100%",
                             padding: "5px 8px",
-                            backgroundColor: "#111827",
-                            border: "1px solid #273244",
-                            borderRadius: "5px",
-                            color: "#F9FAFB",
+                            backgroundColor: "#16181D",
+                            border: "1px solid #2A2E37",
+                            borderRadius: "4px",
+                            color: "#FBFAF6",
                             fontSize: "11px",
                             outline: "none",
                           }}
@@ -636,7 +655,7 @@ export default function DashboardShell({
 
                     <div style={{ maxHeight: "190px", overflowY: "auto", padding: "4px" }}>
                       {filteredWorkspaces.length === 0 ? (
-                        <div style={{ padding: "10px", fontSize: "11.5px", color: "#9CA3AF", textAlign: "center" }}>
+                        <div style={{ padding: "10px", fontSize: "11.5px", color: "#8E95A2", textAlign: "center" }}>
                           No workspaces found
                         </div>
                       ) : (
@@ -657,8 +676,8 @@ export default function DashboardShell({
                                 alignItems: "center",
                                 justifyContent: "space-between",
                                 padding: "7px 9px",
-                                borderRadius: "6px",
-                                backgroundColor: isCurrent ? "#292524" : "transparent",
+                                borderRadius: "4px",
+                                backgroundColor: isCurrent ? "#22262E" : "transparent",
                                 border: "none",
                                 cursor: "pointer",
                                 textAlign: "left",
@@ -677,24 +696,33 @@ export default function DashboardShell({
                                     width: "20px",
                                     height: "20px",
                                     borderRadius: "4px",
-                                    backgroundColor: isCurrent ? "#F97316" : "#111827",
-                                    color: isCurrent ? "#FFFFFF" : "#FDBA74",
+                                    backgroundColor: isCurrent ? "#FF5A1F" : "#16181D",
+                                    color: isCurrent ? "#FFFFFF" : "#FF5A1F",
                                     display: "flex",
                                     alignItems: "center",
                                     justifyContent: "center",
                                     fontSize: "10px",
                                     fontWeight: "800",
                                     flexShrink: 0,
+                                    overflow: "hidden",
                                   }}
                                 >
-                                  {initial}
+                                  {resolveWorkspaceLogoUrl(ws.logo_url || ws.logoUrl || ws.logo) ? (
+                                    <img
+                                      src={resolveWorkspaceLogoUrl(ws.logo_url || ws.logoUrl || ws.logo)}
+                                      alt={name}
+                                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                                    />
+                                  ) : (
+                                    initial
+                                  )}
                                 </div>
                                 <div style={{ display: "flex", flexDirection: "column", overflow: "hidden" }}>
                                   <span
                                     style={{
                                       fontSize: "12px",
                                       fontWeight: isCurrent ? "700" : "500",
-                                      color: isCurrent ? "#FDBA74" : "#F9FAFB",
+                                      color: isCurrent ? "#FF5A1F" : "#FBFAF6",
                                       whiteSpace: "nowrap",
                                       overflow: "hidden",
                                       textOverflow: "ellipsis",
@@ -702,8 +730,8 @@ export default function DashboardShell({
                                   >
                                     {name}
                                   </span>
-                                  <span style={{ fontSize: "9.5px", color: "#9CA3AF" }}>
-                                    {ws.role || "Tenant Member"}
+                                  <span style={{ fontSize: "9.5px", color: "#8E95A2" }}>
+                                    {normalizeWorkspaceRole(ws.role, Boolean(ws.is_owner))}
                                   </span>
                                 </div>
                               </div>
@@ -714,7 +742,7 @@ export default function DashboardShell({
                       )}
                     </div>
 
-                    <div style={{ padding: "6px 8px", borderTop: "1px solid #273244", backgroundColor: "#17202E" }}>
+                    <div style={{ padding: "6px 8px", borderTop: "1px solid #2A2E37", backgroundColor: "#17202E" }}>
                       <button
                         type="button"
                         onClick={() => {
@@ -724,10 +752,10 @@ export default function DashboardShell({
                         style={{
                           width: "100%",
                           padding: "6px 8px",
-                          borderRadius: "5px",
+                          borderRadius: "4px",
                           border: "none",
                           background: "transparent",
-                          color: "#FDBA74",
+                          color: "#FF5A1F",
                           fontSize: "11.5px",
                           fontWeight: "600",
                           cursor: "pointer",
@@ -737,7 +765,7 @@ export default function DashboardShell({
                           gap: "6px",
                         }}
                       >
-                        <Folder size={12} color="#FDBA74" />
+                        <Folder size={12} color="#FF5A1F" />
                         <span>Manage All Workspaces ({workspaces.length})</span>
                       </button>
                     </div>
@@ -764,13 +792,13 @@ export default function DashboardShell({
                 style={{
                   fontSize: "10px",
                   fontWeight: "700",
-                  color: "#6B7280",
+                  color: "#8E95A2",
                   textTransform: "uppercase",
                   letterSpacing: "0.08em",
                   padding: "12px 10px 4px",
                 }}
               >
-                Monitoring
+                MONITORING // NAV
               </div>
             )}
 
@@ -781,14 +809,14 @@ export default function DashboardShell({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  borderRadius: "6px",
+                  borderRadius: "4px",
                   backgroundColor:
                     (activeNav === "overview" || activeNav === "dashboards") && !activeDashboardId
-                      ? "#292524"
+                      ? "#22262E"
                       : "transparent",
                   borderLeft:
                     (activeNav === "overview" || activeNav === "dashboards") && !activeDashboardId
-                      ? "3px solid #F97316"
+                      ? "3px solid #FF5A1F"
                       : "3px solid transparent",
                   transition: "all 0.15s ease",
                 }}
@@ -805,7 +833,7 @@ export default function DashboardShell({
                     flex: 1,
                     fontSize: "13px",
                     fontWeight: (activeNav === "overview" || activeNav === "dashboards") && !activeDashboardId ? "600" : "500",
-                    color: (activeNav === "overview" || activeNav === "dashboards") && !activeDashboardId ? "#FDBA74" : "#F9FAFB",
+                    color: (activeNav === "overview" || activeNav === "dashboards") && !activeDashboardId ? "#FF5A1F" : "#FBFAF6",
                     textDecoration: "none",
                     justifyContent: sidebarCollapsed ? "center" : "flex-start",
                   }}
@@ -813,7 +841,7 @@ export default function DashboardShell({
                 >
                   <Activity
                     size={16}
-                    color={(activeNav === "overview" || activeNav === "dashboards") && !activeDashboardId ? "#FDBA74" : "#9CA3AF"}
+                    color={(activeNav === "overview" || activeNav === "dashboards") && !activeDashboardId ? "#FF5A1F" : "#8E95A2"}
                   />
                   {!sidebarCollapsed && <span>Overview & Dashboards</span>}
                 </Link>
@@ -829,7 +857,7 @@ export default function DashboardShell({
                     style={{
                       background: "transparent",
                       border: "none",
-                      color: "#9CA3AF",
+                      color: "#8E95A2",
                       cursor: "pointer",
                       padding: "8px 8px",
                       display: "flex",
@@ -852,7 +880,7 @@ export default function DashboardShell({
                     gap: "2px",
                     marginLeft: "18px",
                     paddingLeft: "10px",
-                    borderLeft: "1px solid #273244",
+                    borderLeft: "1px solid #2A2E37",
                     marginTop: "2px",
                     marginBottom: "4px",
                   }}
@@ -870,12 +898,12 @@ export default function DashboardShell({
                       borderRadius: "4px",
                       fontSize: "12px",
                       fontWeight: !activeDashboardId && (activeNav === "overview" || activeNav === "dashboards") ? "700" : "500",
-                      color: !activeDashboardId && (activeNav === "overview" || activeNav === "dashboards") ? "#FDBA74" : "#9CA3AF",
-                      backgroundColor: !activeDashboardId && (activeNav === "overview" || activeNav === "dashboards") ? "#292524" : "transparent",
+                      color: !activeDashboardId && (activeNav === "overview" || activeNav === "dashboards") ? "#FF5A1F" : "#8E95A2",
+                      backgroundColor: !activeDashboardId && (activeNav === "overview" || activeNav === "dashboards") ? "#22262E" : "transparent",
                       textDecoration: "none",
                     }}
                   >
-                    <Grid size={12} color={!activeDashboardId && (activeNav === "overview" || activeNav === "dashboards") ? "#F97316" : "#6B7280"} />
+                    <Grid size={12} color={!activeDashboardId && (activeNav === "overview" || activeNav === "dashboards") ? "#FF5A1F" : "#8E95A2"} />
                     <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>All Dashboards</span>
                   </Link>
 
@@ -899,8 +927,8 @@ export default function DashboardShell({
                           borderRadius: "4px",
                           fontSize: "12px",
                           fontWeight: isSelected ? "700" : "500",
-                          color: isSelected ? "#FDBA74" : "#9CA3AF",
-                          backgroundColor: isSelected ? "#292524" : "transparent",
+                          color: isSelected ? "#FF5A1F" : "#8E95A2",
+                          backgroundColor: isSelected ? "#22262E" : "transparent",
                           textDecoration: "none",
                         }}
                         title={name}
@@ -910,7 +938,7 @@ export default function DashboardShell({
                             width: "6px",
                             height: "6px",
                             borderRadius: "50%",
-                            backgroundColor: isSelected ? "#F97316" : "#4B5563",
+                            backgroundColor: isSelected ? "#FF5A1F" : "#4B5563",
                             flexShrink: 0,
                           }}
                         />
@@ -944,18 +972,18 @@ export default function DashboardShell({
                 alignItems: "center",
                 gap: "10px",
                 padding: "8px 10px",
-                borderRadius: "6px",
+                borderRadius: "4px",
                 fontSize: "13px",
                 fontWeight: activeNav === "fleet" ? "600" : "500",
-                color: activeNav === "fleet" ? "#FDBA74" : "#F9FAFB",
-                backgroundColor: activeNav === "fleet" ? "#292524" : "transparent",
-                borderLeft: activeNav === "fleet" ? "3px solid #F97316" : "3px solid transparent",
+                color: activeNav === "fleet" ? "#FF5A1F" : "#FBFAF6",
+                backgroundColor: activeNav === "fleet" ? "#22262E" : "transparent",
+                borderLeft: activeNav === "fleet" ? "3px solid #FF5A1F" : "3px solid transparent",
                 textDecoration: "none",
                 justifyContent: sidebarCollapsed ? "center" : "flex-start",
               }}
               title="Device Fleet & Nodes"
             >
-              <Cpu size={16} color={activeNav === "fleet" ? "#FDBA74" : "#9CA3AF"} />
+              <Cpu size={16} color={activeNav === "fleet" ? "#FF5A1F" : "#8E95A2"} />
               {!sidebarCollapsed && <span>Device Fleet & Nodes</span>}
             </Link>
 
@@ -969,10 +997,10 @@ export default function DashboardShell({
                 alignItems: "center",
                 gap: "10px",
                 padding: "8px 10px",
-                borderRadius: "6px",
+                borderRadius: "4px",
                 fontSize: "13px",
                 fontWeight: "500",
-                color: "#F9FAFB",
+                color: "#FBFAF6",
                 backgroundColor: "transparent",
                 borderLeft: "3px solid transparent",
                 textDecoration: "none",
@@ -980,7 +1008,7 @@ export default function DashboardShell({
               }}
               title="Live Telemetry Gateway"
             >
-              <Radio size={16} color="#9CA3AF" />
+              <Radio size={16} color="#8E95A2" />
               {!sidebarCollapsed && (
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flex: 1 }}>
                   <span>Live Telemetry</span>
@@ -1006,7 +1034,7 @@ export default function DashboardShell({
                 style={{
                   fontSize: "10px",
                   fontWeight: "700",
-                  color: "#6B7280",
+                  color: "#8E95A2",
                   textTransform: "uppercase",
                   letterSpacing: "0.08em",
                   padding: "16px 10px 4px",
@@ -1025,18 +1053,18 @@ export default function DashboardShell({
                 alignItems: "center",
                 gap: "10px",
                 padding: "8px 10px",
-                borderRadius: "6px",
+                borderRadius: "4px",
                 fontSize: "13px",
                 fontWeight: activeNav === "docs" ? "600" : "500",
-                color: activeNav === "docs" ? "#FDBA74" : "#F9FAFB",
-                backgroundColor: activeNav === "docs" ? "#292524" : "transparent",
-                borderLeft: activeNav === "docs" ? "3px solid #F97316" : "3px solid transparent",
+                color: activeNav === "docs" ? "#FF5A1F" : "#FBFAF6",
+                backgroundColor: activeNav === "docs" ? "#22262E" : "transparent",
+                borderLeft: activeNav === "docs" ? "3px solid #FF5A1F" : "3px solid transparent",
                 textDecoration: "none",
                 justifyContent: sidebarCollapsed ? "center" : "flex-start",
               }}
               title="Firmware & SDK Documentation"
             >
-              <Layers size={16} color={activeNav === "docs" ? "#FDBA74" : "#9CA3AF"} />
+              <Layers size={16} color={activeNav === "docs" ? "#FF5A1F" : "#8E95A2"} />
               {!sidebarCollapsed && <span>Firmware & SDK</span>}
             </Link>
 
@@ -1046,7 +1074,7 @@ export default function DashboardShell({
                 style={{
                   fontSize: "10px",
                   fontWeight: "700",
-                  color: "#6B7280",
+                  color: "#8E95A2",
                   textTransform: "uppercase",
                   letterSpacing: "0.08em",
                   padding: "16px 10px 4px",
@@ -1069,10 +1097,10 @@ export default function DashboardShell({
                 alignItems: "center",
                 gap: "10px",
                 padding: "8px 10px",
-                borderRadius: "6px",
+                borderRadius: "4px",
                 fontSize: "13px",
                 fontWeight: "500",
-                color: "#F9FAFB",
+                color: "#FBFAF6",
                 backgroundColor: "transparent",
                 border: "none",
                 cursor: "pointer",
@@ -1082,19 +1110,19 @@ export default function DashboardShell({
               }}
               title="Configured Workspaces & Tenants"
             >
-              <Folder size={16} color="#9CA3AF" />
+              <Folder size={16} color="#8E95A2" />
               {!sidebarCollapsed && (
                 <>
                   <span style={{ flex: 1 }}>Workspaces & Tenants</span>
                   <span
                     style={{
                       fontSize: "10px",
-                      color: "#9CA3AF",
+                      color: "#8E95A2",
                       fontFamily: "monospace",
                       padding: "1px 6px",
                       borderRadius: "3px",
-                      background: "#1F2937",
-                      border: "1px solid #273244",
+                      background: "#22262E",
+                      border: "1px solid #2A2E37",
                     }}
                   >
                     {workspaces.length}
@@ -1115,10 +1143,10 @@ export default function DashboardShell({
                 alignItems: "center",
                 gap: "10px",
                 padding: "8px 10px",
-                borderRadius: "6px",
+                borderRadius: "4px",
                 fontSize: "13px",
                 fontWeight: "500",
-                color: "#F9FAFB",
+                color: "#FBFAF6",
                 backgroundColor: "transparent",
                 border: "none",
                 textDecoration: "none",
@@ -1126,15 +1154,15 @@ export default function DashboardShell({
               }}
               title="Admin Console (Port 3000)"
             >
-              <Settings size={16} color="#9CA3AF" />
+              <Settings size={16} color="#8E95A2" />
               {!sidebarCollapsed && (
                 <>
                   <span style={{ flex: 1 }}>Admin Console</span>
-                  <ExternalLink size={12} color="#9CA3AF" style={{ marginRight: "4px" }} />
+                  <ExternalLink size={12} color="#8E95A2" style={{ marginRight: "4px" }} />
                   <span
                     style={{
                       fontSize: "9.5px",
-                      color: "#FDBA74",
+                      color: "#FF5A1F",
                       fontFamily: "monospace",
                       padding: "1px 5px",
                       borderRadius: "3px",
@@ -1149,11 +1177,11 @@ export default function DashboardShell({
             </a>
           </nav>
 
-          {/* ── D. Infrastructure Section (Separated by subtle #273244 divider) ── */}
+          {/* ── D. Infrastructure Section (Separated by subtle #2A2E37 divider) ── */}
           <div
             style={{
               padding: sidebarCollapsed ? "8px 6px" : "10px 12px",
-              borderTop: "1px solid #273244",
+              borderTop: "1px solid #2A2E37",
               display: "flex",
               flexDirection: "column",
               gap: "4px",
@@ -1165,7 +1193,7 @@ export default function DashboardShell({
                 style={{
                   fontSize: "9.5px",
                   fontWeight: "700",
-                  color: "#6B7280",
+                  color: "#8E95A2",
                   textTransform: "uppercase",
                   letterSpacing: "0.08em",
                   marginBottom: "4px",
@@ -1183,20 +1211,20 @@ export default function DashboardShell({
                 alignItems: "center",
                 gap: "10px",
                 padding: "6px 8px",
-                borderRadius: "5px",
+                borderRadius: "4px",
                 fontSize: "11.5px",
-                color: "#9CA3AF",
+                color: "#8E95A2",
                 justifyContent: sidebarCollapsed ? "center" : "space-between",
                 backgroundColor: "rgba(31, 41, 55, 0.4)",
               }}
               title={isLiveWs ? "Fastify Ingest WS: Connected (:4001)" : "Fastify WS: Offline"}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <Radio size={13} color="#9CA3AF" />
+                <Radio size={13} color="#8E95A2" />
                 {!sidebarCollapsed && <span>Fastify WS</span>}
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                {!sidebarCollapsed && <span style={{ fontSize: "10px", color: "#6B7280", fontFamily: "monospace" }}>:4001</span>}
+                {!sidebarCollapsed && <span style={{ fontSize: "10px", color: "#8E95A2", fontFamily: "monospace" }}>:4001</span>}
                 <span
                   style={{
                     width: "6px",
@@ -1216,16 +1244,16 @@ export default function DashboardShell({
                 alignItems: "center",
                 gap: "10px",
                 padding: "6px 8px",
-                borderRadius: "5px",
+                borderRadius: "4px",
                 fontSize: "11.5px",
-                color: "#9CA3AF",
+                color: "#8E95A2",
                 justifyContent: sidebarCollapsed ? "center" : "space-between",
                 backgroundColor: "rgba(31, 41, 55, 0.4)",
               }}
               title="Mosquitto MQTT: Port 1883 Active"
             >
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <Server size={13} color="#9CA3AF" />
+                <Server size={13} color="#8E95A2" />
                 {!sidebarCollapsed && <span>Mosquitto MQTT</span>}
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -1248,8 +1276,8 @@ export default function DashboardShell({
         <div
           style={{
             padding: sidebarCollapsed ? "10px 8px" : "10px 12px",
-            borderTop: "1px solid #273244",
-            backgroundColor: "#111827",
+            borderTop: "1px solid #2A2E37",
+            backgroundColor: "#16181D",
             position: "relative",
             flexShrink: 0,
           }}
@@ -1262,9 +1290,9 @@ export default function DashboardShell({
                 bottom: "calc(100% + 6px)",
                 left: "12px",
                 right: "12px",
-                backgroundColor: "#1F2937",
-                border: "1px solid #273244",
-                borderRadius: "8px",
+                backgroundColor: "#22262E",
+                border: "1px solid #2A2E37",
+                borderRadius: "4px",
                 boxShadow: "0 -12px 30px rgba(0, 0, 0, 0.5)",
                 zIndex: 150,
                 overflow: "hidden",
@@ -1272,9 +1300,9 @@ export default function DashboardShell({
                 flexDirection: "column",
               }}
             >
-              <div style={{ padding: "10px 12px", borderBottom: "1px solid #273244" }}>
-                <div style={{ fontSize: "12.5px", fontWeight: "700", color: "#F9FAFB" }}>{displayName}</div>
-                <div style={{ fontSize: "11px", color: "#9CA3AF", fontFamily: "monospace" }}>{userEmail}</div>
+              <div style={{ padding: "10px 12px", borderBottom: "1px solid #2A2E37" }}>
+                <div style={{ fontSize: "12.5px", fontWeight: "700", color: "#FBFAF6" }}>{displayName}</div>
+                <div style={{ fontSize: "11px", color: "#8E95A2", fontFamily: "monospace" }}>{userEmail}</div>
               </div>
 
               <div style={{ padding: "4px" }}>
@@ -1290,10 +1318,10 @@ export default function DashboardShell({
                     alignItems: "center",
                     gap: "8px",
                     padding: "7px 10px",
-                    borderRadius: "5px",
+                    borderRadius: "4px",
                     border: "none",
                     backgroundColor: "transparent",
-                    color: "#F9FAFB",
+                    color: "#FBFAF6",
                     fontSize: "12px",
                     fontWeight: "500",
                     cursor: "pointer",
@@ -1302,7 +1330,7 @@ export default function DashboardShell({
                   onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#242F3E")}
                   onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
                 >
-                  <UserIcon size={14} color="#FDBA74" />
+                  <UserIcon size={14} color="#FF5A1F" />
                   <span>Clearance & Profile Info</span>
                 </button>
 
@@ -1318,10 +1346,10 @@ export default function DashboardShell({
                     alignItems: "center",
                     gap: "8px",
                     padding: "7px 10px",
-                    borderRadius: "5px",
+                    borderRadius: "4px",
                     border: "none",
                     backgroundColor: "transparent",
-                    color: "#F9FAFB",
+                    color: "#FBFAF6",
                     fontSize: "12px",
                     fontWeight: "500",
                     cursor: "pointer",
@@ -1330,12 +1358,12 @@ export default function DashboardShell({
                   onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#242F3E")}
                   onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
                 >
-                  <Folder size={14} color="#9CA3AF" />
+                  <Folder size={14} color="#8E95A2" />
                   <span>Workspaces & Partitions</span>
                 </button>
               </div>
 
-              <div style={{ padding: "4px", borderTop: "1px solid #273244" }}>
+              <div style={{ padding: "4px", borderTop: "1px solid #2A2E37" }}>
                 <button
                   type="button"
                   onClick={() => logout("/login")}
@@ -1345,7 +1373,7 @@ export default function DashboardShell({
                     alignItems: "center",
                     gap: "8px",
                     padding: "7px 10px",
-                    borderRadius: "5px",
+                    borderRadius: "4px",
                     border: "none",
                     backgroundColor: "transparent",
                     color: "#F87171",
@@ -1384,7 +1412,7 @@ export default function DashboardShell({
               background: "transparent",
               border: "none",
               padding: "5px",
-              borderRadius: "6px",
+              borderRadius: "4px",
               cursor: "pointer",
               textAlign: "left",
               width: "100%",
@@ -1417,7 +1445,7 @@ export default function DashboardShell({
                     style={{
                       fontSize: "12px",
                       fontWeight: "600",
-                      color: "#F9FAFB",
+                      color: "#FBFAF6",
                       whiteSpace: "nowrap",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
@@ -1425,7 +1453,7 @@ export default function DashboardShell({
                   >
                     {displayName}
                   </span>
-                  <span style={{ fontSize: "10px", color: "#9CA3AF" }}>
+                  <span style={{ fontSize: "10px", color: "#8E95A2" }}>
                     {userRole}
                   </span>
                 </div>
@@ -1433,7 +1461,7 @@ export default function DashboardShell({
             </div>
 
             {!sidebarCollapsed && (
-              <MoreHorizontal size={14} color="#9CA3AF" style={{ flexShrink: 0 }} />
+              <MoreHorizontal size={14} color="#8E95A2" style={{ flexShrink: 0 }} />
             )}
           </button>
         </div>
