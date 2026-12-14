@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import AuthLayout from "../../components/auth/AuthLayout";
-import { signup } from "../../lib/auth";
+import { checkUsername, signup } from "../../lib/auth";
 import { getErrorMessage } from "../../lib/api";
 
 // Clean inline SVG Icons (no external icon dependencies required)
@@ -66,6 +66,9 @@ const CheckIcon = ({ size = 14, color = "#16a34a" }) => (
 export default function GetStartedComponent() {
   const router = useRouter();
   const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
+  const [usernameEdited, setUsernameEdited] = useState(false);
+  const [usernameStatus, setUsernameStatus] = useState("idle"); // idle | checking | available | taken | invalid
   const [email, setEmail] = useState("");
   const [redirectTo, setRedirectTo] = useState("");
 
@@ -100,12 +103,66 @@ export default function GetStartedComponent() {
   const passwordsMatch = confirmPassword.length > 0 && password === confirmPassword;
   const passwordsMismatch = confirmPassword.length > 0 && password !== confirmPassword;
 
+  // Auto-suggest sanitized username from Full Name until user edits Username directly
+  useEffect(() => {
+    if (usernameEdited) return;
+    const suggested = name
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, "_")
+      .replace(/[^a-z0-9_-]/g, "")
+      .slice(0, 30);
+    setUsername(suggested);
+  }, [name, usernameEdited]);
+
+  // Debounced Bloom-filter username availability check
+  useEffect(() => {
+    const clean = username.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+    if (!clean) {
+      setUsernameStatus("idle");
+      return;
+    }
+    if (clean.length < 3) {
+      setUsernameStatus("invalid");
+      return;
+    }
+
+    let cancelled = false;
+    setUsernameStatus("checking");
+    const timer = setTimeout(async () => {
+      try {
+        const res = await checkUsername(clean);
+        if (!cancelled) {
+          setUsernameStatus(res?.available ? "available" : "taken");
+        }
+      } catch {
+        if (!cancelled) {
+          setUsernameStatus("idle");
+        }
+      }
+    }, 350);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [username]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
-    if (!name.trim() || !email.trim() || !password || !confirmPassword) {
+    const cleanUsername = username.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+    if (!name.trim() || !cleanUsername || !email.trim() || !password || !confirmPassword) {
       return setError("Please fill in all fields.");
+    }
+
+    if (cleanUsername.length < 3) {
+      return setError("Username must be at least 3 characters (letters, numbers, _ or -).");
+    }
+
+    if (usernameStatus === "taken") {
+      return setError("That username is already taken. Please choose another.");
     }
 
     if (password.length < 8) {
@@ -135,7 +192,7 @@ export default function GetStartedComponent() {
     setIsSubmitting(true);
 
     try {
-      await signup({ name, email, password });
+      await signup({ username: cleanUsername, name, email, password });
       const loginUrl = redirectTo
         ? `/login?from=signup&redirect=${encodeURIComponent(redirectTo)}`
         : "/login?from=signup";
@@ -204,6 +261,56 @@ export default function GetStartedComponent() {
             required
             placeholder="Enter your full name"
             autoComplete="name"
+          />
+        </div>
+
+        {/* Username (Bloom-filter availability check) */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <label
+              htmlFor="username-input"
+              style={{ fontSize: "14px", fontWeight: "600", color: "#374151" }}
+            >
+              Username
+            </label>
+            {usernameStatus === "checking" && (
+              <span style={{ fontSize: "12px", color: "#6b7280" }}>Checking...</span>
+            )}
+            {usernameStatus === "available" && (
+              <span style={{ fontSize: "12px", fontWeight: "600", color: "#16a34a" }}>
+                ✓ Available
+              </span>
+            )}
+            {usernameStatus === "taken" && (
+              <span style={{ fontSize: "12px", fontWeight: "600", color: "#dc2626" }}>
+                ✗ Already taken
+              </span>
+            )}
+            {usernameStatus === "invalid" && (
+              <span style={{ fontSize: "12px", color: "#ea580c" }}>Min 3 characters</span>
+            )}
+          </div>
+          <input
+            id="username-input"
+            type="text"
+            value={username}
+            onChange={(e) => {
+              setUsernameEdited(true);
+              setUsername(e.target.value.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 30));
+            }}
+            className="auth-input"
+            disabled={isSubmitting}
+            required
+            placeholder="Choose a unique username"
+            autoComplete="username"
+            style={{
+              borderColor:
+                usernameStatus === "taken"
+                  ? "#ef4444"
+                  : usernameStatus === "available"
+                  ? "#22c55e"
+                  : undefined,
+            }}
           />
         </div>
 
@@ -452,7 +559,7 @@ export default function GetStartedComponent() {
         <button
           type="submit"
           className="auth-btn-primary"
-          disabled={isSubmitting}
+          disabled={isSubmitting || usernameStatus === "taken"}
           style={{ marginTop: "4px" }}
         >
           {isSubmitting ? "Creating Account..." : "Sign Up"}
