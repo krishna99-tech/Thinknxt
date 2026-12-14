@@ -138,20 +138,48 @@ export default function WorkspaceDashboardViewerPage({ params }) {
   const fetchDashboard = useCallback(async (isSilent = false) => {
     if (!isSilent) setRefreshing(true);
     try {
-      let res;
-      try {
-        res = await api.get(`/admin/workspaces/${wsId}/dashboards/${dashboardId}`);
-      } catch (primaryErr) {
-        const status = primaryErr?.response?.status;
-        if (status === 401) throw primaryErr;
-        res = await api.get(`/workspaces/${wsId}/dashboards/${dashboardId}`);
-      }
+      const res = await api.get(`/workspaces/${wsId}/dashboards/${dashboardId}`);
       setDashboard(res.data);
       setLastUpdated(new Date());
       setError("");
     } catch (err) {
       if (err.response?.status === 401) {
         logout("/login");
+      } else if ((err.response?.status === 403 || err.response?.status === 404) && wsId === "default") {
+        // Attempt to resolve the dashboard's actual workspace from /me/workspaces
+        try {
+          const wsRes = await api.get("/me/workspaces");
+          const wsList = wsRes.data?.data || wsRes.data || [];
+          for (const ws of wsList) {
+            const candidateId = ws.workspace_id || ws.slug || ws.id || ws._id;
+            if (!candidateId || candidateId === "default") continue;
+            try {
+              await api.get(`/workspaces/${candidateId}/dashboards/${dashboardId}`);
+              router.replace(`/dashboard/${dashboardId}?ws=${encodeURIComponent(candidateId)}`);
+              return;
+            } catch {
+              // Keep checking other workspaces
+            }
+          }
+          // Clear stale local pinned dashboard if it pointed to "default"
+          try {
+            const saved = JSON.parse(localStorage.getItem("thingsnxt_pinned_dashboard") || "null");
+            if (saved?.id === dashboardId && (!saved.workspace_id || saved.workspace_id === "default")) {
+              localStorage.removeItem("thingsnxt_pinned_dashboard");
+            }
+          } catch {}
+          if (wsList.length > 0 && !searchParams.get("ws")) {
+            router.replace("/dashboard");
+            return;
+          }
+        } catch {
+          // Fall through to normal error message
+        }
+        setError(
+          err.response?.status === 403
+            ? "Access Denied: You do not have permission to view dashboards in this workspace."
+            : "Dashboard not found or was removed by the administrator."
+        );
       } else if (err.response?.status === 403) {
         setError("Access Denied: You do not have permission to view dashboards in this workspace.");
       } else if (err.response?.status === 404) {
@@ -163,7 +191,7 @@ export default function WorkspaceDashboardViewerPage({ params }) {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [dashboardId, wsId]);
+  }, [dashboardId, wsId, router, searchParams]);
 
   // Flexible device identifier matcher for widgets
   const matchesDevice = (w, devId) => {
