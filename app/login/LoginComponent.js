@@ -94,6 +94,16 @@ export default function LoginComponent() {
     try {
       await login(email, password);
 
+      // Honor safe relative ?redirect= param (e.g. /invitations/<token>)
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const redirectParam = params.get("redirect");
+        if (redirectParam && redirectParam.startsWith("/") && !redirectParam.startsWith("//")) {
+          window.location.href = redirectParam;
+          return;
+        }
+      }
+
       // Check if user has a pinned dashboard to land on directly
       let targetUrl = "/dashboard";
       try {

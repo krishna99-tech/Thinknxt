@@ -3,6 +3,7 @@
 import React, { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import AuthLayout from "../../../components/auth/AuthLayout";
 import api, { getErrorMessage } from "../../../lib/api";
 import { getMe, logout } from "../../../lib/auth";
 
@@ -87,60 +88,114 @@ export default function InvitationAcceptancePage({ params }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4">
-        <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
-        <p className="mt-4 text-sm text-slate-400">Verifying workspace invitation...</p>
-      </div>
+      <AuthLayout maxWidth="480px">
+        <div style={{ textAlign: "center", padding: "30px 10px" }}>
+          <div
+            style={{
+              width: "40px",
+              height: "40px",
+              border: "4px solid #e5e7eb",
+              borderTop: "4px solid #3b82f6",
+              borderRadius: "50%",
+              margin: "0 auto 18px",
+              animation: "spin 0.8s linear infinite",
+            }}
+          />
+          <p style={{ color: "#6b7280", margin: 0, fontSize: "15px" }}>
+            Verifying workspace invitation...
+          </p>
+        </div>
+      </AuthLayout>
     );
   }
 
   if (previewError || !preview || preview.is_valid === false) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4">
-        <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 text-center space-y-4 shadow-xl">
-          <div className="w-12 h-12 rounded-full bg-red-500/15 text-red-400 mx-auto flex items-center justify-center text-xl font-bold">
+      <AuthLayout maxWidth="480px">
+        <div style={{ textAlign: "center" }}>
+          <div
+            style={{
+              width: "52px",
+              height: "52px",
+              borderRadius: "50%",
+              backgroundColor: "#fef2f2",
+              border: "1px solid #fecaca",
+              color: "#dc2626",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "22px",
+              fontWeight: 700,
+              margin: "0 auto 16px",
+            }}
+          >
             !
           </div>
-          <h1 className="text-xl font-bold">Invitation Expired or Invalid</h1>
-          <p className="text-sm text-slate-400">
+          <h1 style={{ fontSize: "22px", fontWeight: 700, color: "#111827", margin: "0 0 8px" }}>
+            Invitation Expired or Invalid
+          </h1>
+          <p style={{ fontSize: "14px", color: "#6b7280", margin: "0 0 24px", lineHeight: 1.5 }}>
             {preview?.message ||
               previewError ||
               "This invitation token is invalid, has already been used, or was revoked."}
           </p>
-          <div className="pt-2">
-            <Link
-              href="/dashboard"
-              className="inline-block px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition"
-            >
-              Go to Dashboard
-            </Link>
-          </div>
+          <Link
+            href="/dashboard"
+            className="auth-btn-primary"
+            style={{
+              display: "inline-block",
+              textDecoration: "none",
+              textAlign: "center",
+            }}
+          >
+            Go to Dashboard
+          </Link>
         </div>
-      </div>
+      </AuthLayout>
     );
   }
 
   if (acceptedWorkspace) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4">
-        <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 text-center space-y-4 shadow-xl">
-          <div className="w-12 h-12 rounded-full bg-emerald-500/15 text-emerald-400 mx-auto flex items-center justify-center text-xl font-bold">
+      <AuthLayout maxWidth="480px">
+        <div style={{ textAlign: "center" }}>
+          <div
+            style={{
+              width: "52px",
+              height: "52px",
+              borderRadius: "50%",
+              backgroundColor: "#ecfdf5",
+              border: "1px solid #a7f3d0",
+              color: "#059669",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "22px",
+              fontWeight: 700,
+              margin: "0 auto 16px",
+            }}
+          >
             ✓
           </div>
-          <h1 className="text-2xl font-bold">Welcome to {acceptedWorkspace.name}!</h1>
-          <p className="text-sm text-slate-400">
+          <h1 style={{ fontSize: "22px", fontWeight: 700, color: "#111827", margin: "0 0 8px" }}>
+            Welcome to {acceptedWorkspace.name}!
+          </h1>
+          <p style={{ fontSize: "14px", color: "#6b7280", margin: "0 0 24px", lineHeight: 1.5 }}>
             Your invitation has been accepted. Redirecting to your dashboard...
           </p>
-          <div className="pt-2">
-            <Link
-              href="/dashboard"
-              className="inline-block px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition"
-            >
-              Continue to Dashboard
-            </Link>
-          </div>
+          <Link
+            href="/dashboard"
+            className="auth-btn-primary"
+            style={{
+              display: "inline-block",
+              textDecoration: "none",
+              textAlign: "center",
+            }}
+          >
+            Continue to Dashboard
+          </Link>
         </div>
-      </div>
+      </AuthLayout>
     );
   }
 
@@ -149,37 +204,83 @@ export default function InvitationAcceptancePage({ params }) {
   const isMismatch = Boolean(user && invitedEmail && userEmail !== invitedEmail);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4">
-      <div className="max-w-lg w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
-        <div className="text-center space-y-2">
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-            ThingsNXT Workspace Invitation
+    <AuthLayout maxWidth="500px">
+      <div>
+        {/* Header */}
+        <div style={{ textAlign: "center", marginBottom: "24px" }}>
+          <span
+            style={{
+              display: "inline-block",
+              padding: "4px 12px",
+              borderRadius: "9999px",
+              fontSize: "12px",
+              fontWeight: 600,
+              backgroundColor: "#eff6ff",
+              color: "#2563eb",
+              border: "1px solid #bfdbfe",
+              marginBottom: "12px",
+            }}
+          >
+            Workspace Invitation
           </span>
-          <h1 className="text-2xl font-bold tracking-tight">
+          <h1 style={{ fontSize: "24px", fontWeight: 700, color: "#111827", margin: "0 0 6px" }}>
             Join {preview.workspace_name || "Workspace"}
           </h1>
-          <p className="text-sm text-slate-400">
+          <p style={{ fontSize: "14px", color: "#6b7280", margin: 0 }}>
             You have been invited to collaborate in this workspace.
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl border border-slate-800 bg-slate-950/60 space-y-3 text-sm">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-slate-400">Workspace</span>
-            <span className="font-semibold text-slate-100">{preview.workspace_name}</span>
+        {/* Invitation Details Card */}
+        <div
+          style={{
+            backgroundColor: "#f8fafc",
+            border: "1px solid #e2e8f0",
+            borderRadius: "12px",
+            padding: "16px 18px",
+            marginBottom: "20px",
+            display: "flex",
+            flexDirection: "column",
+            gap: "12px",
+            fontSize: "14px",
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", gap: "12px" }}>
+            <span style={{ color: "#64748b" }}>Workspace</span>
+            <span style={{ fontWeight: 600, color: "#0f172a", textAlign: "right" }}>
+              {preview.workspace_name}
+            </span>
           </div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-slate-400">Assigned Role</span>
-            <span className="font-semibold capitalize text-indigo-300">{preview.role}</span>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: "12px" }}>
+            <span style={{ color: "#64748b" }}>Assigned Role</span>
+            <span
+              style={{
+                fontWeight: 600,
+                color: "#2563eb",
+                textTransform: "capitalize",
+                textAlign: "right",
+              }}
+            >
+              {preview.role}
+            </span>
           </div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-slate-400">Invited Email</span>
-            <span className="font-semibold text-slate-100 truncate">{preview.email}</span>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: "12px" }}>
+            <span style={{ color: "#64748b" }}>Invited Email</span>
+            <span
+              style={{
+                fontWeight: 600,
+                color: "#0f172a",
+                textAlign: "right",
+                wordBreak: "break-all",
+              }}
+            >
+              {preview.email}
+            </span>
           </div>
           {preview.expires_at && (
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-400">Expires</span>
-              <span className="text-slate-300">
+            <div style={{ display: "flex", justifyContent: "space-between", gap: "12px" }}>
+              <span style={{ color: "#64748b" }}>Expires</span>
+              <span style={{ color: "#334155", textAlign: "right" }}>
                 {new Date(preview.expires_at).toLocaleDateString()}
               </span>
             </div>
@@ -187,77 +288,171 @@ export default function InvitationAcceptancePage({ params }) {
         </div>
 
         {acceptError && (
-          <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs">
+          <div
+            style={{
+              backgroundColor: "#fef2f2",
+              border: "1px solid #fecaca",
+              color: "#b91c1c",
+              borderRadius: "8px",
+              padding: "10px 14px",
+              fontSize: "13px",
+              marginBottom: "16px",
+            }}
+          >
             {acceptError}
           </div>
         )}
 
         {user ? (
           isMismatch ? (
-            <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs space-y-1.5">
-                <p className="font-semibold">Account Mismatch</p>
-                <p>
+            <div>
+              <div
+                style={{
+                  backgroundColor: "#fffbeb",
+                  border: "1px solid #fde68a",
+                  color: "#92400e",
+                  borderRadius: "10px",
+                  padding: "14px 16px",
+                  fontSize: "13px",
+                  lineHeight: 1.5,
+                  marginBottom: "16px",
+                }}
+              >
+                <div style={{ fontWeight: 700, marginBottom: "4px" }}>Account Mismatch</div>
+                <div>
                   You are signed in as <strong>{user.email}</strong>, but this invitation was sent
                   to <strong>{preview.email}</strong>.
-                </p>
+                </div>
               </div>
-              <div className="flex flex-col sm:flex-row gap-3">
+
+              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
                 <button
                   type="button"
-                  onClick={() => logout(`/login?redirect=${encodeURIComponent(`/invitations/${token}`)}`)}
-                  className="flex-1 py-3 px-4 rounded-xl border border-slate-700 hover:bg-slate-800 text-sm font-semibold transition"
+                  onClick={() =>
+                    logout(`/login?redirect=${encodeURIComponent(`/invitations/${token}`)}`)
+                  }
+                  style={{
+                    flex: "1 1 180px",
+                    padding: "12px 16px",
+                    fontSize: "14px",
+                    fontWeight: 600,
+                    borderRadius: "8px",
+                    border: "1px solid #d1d5db",
+                    backgroundColor: "#ffffff",
+                    color: "#1f2937",
+                    cursor: "pointer",
+                  }}
                 >
                   Sign Out & Switch Account
                 </button>
                 <Link
-                  href={`/get-started?email=${encodeURIComponent(preview.email || "")}`}
-                  className="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold text-center transition"
+                  href={`/get-started?email=${encodeURIComponent(preview.email || "")}&redirect=${encodeURIComponent(`/invitations/${token}`)}`}
+                  className="auth-btn-primary"
+                  style={{
+                    flex: "1 1 160px",
+                    width: "auto",
+                    padding: "12px 16px",
+                    fontSize: "14px",
+                    textDecoration: "none",
+                    textAlign: "center",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
                 >
                   Create Account
                 </Link>
               </div>
             </div>
           ) : (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-xs text-slate-400 px-1">
+            <div>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  fontSize: "13px",
+                  color: "#6b7280",
+                  marginBottom: "14px",
+                  gap: "8px",
+                }}
+              >
                 <span>
-                  Signed in as <strong className="text-slate-200">{user.email}</strong>
+                  Signed in as <strong style={{ color: "#111827" }}>{user.email}</strong>
                 </span>
                 <button
                   type="button"
-                  onClick={() => logout(`/login?redirect=${encodeURIComponent(`/invitations/${token}`)}`)}
-                  className="text-indigo-400 hover:underline font-medium"
+                  onClick={() =>
+                    logout(`/login?redirect=${encodeURIComponent(`/invitations/${token}`)}`)
+                  }
+                  style={{
+                    background: "none",
+                    border: "none",
+                    color: "#2563eb",
+                    fontWeight: 600,
+                    fontSize: "13px",
+                    cursor: "pointer",
+                    padding: 0,
+                  }}
                 >
                   Switch account
                 </button>
               </div>
+
               <button
                 type="button"
                 onClick={handleAccept}
                 disabled={submitting}
-                className="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition disabled:opacity-50"
+                className="auth-btn-primary"
+                style={{ opacity: submitting ? 0.65 : 1 }}
               >
                 {submitting ? "Joining Workspace..." : "Accept Invitation & Join"}
               </button>
             </div>
           )
         ) : (
-          <div className="space-y-3">
-            <p className="text-xs text-center text-slate-400">
-              Sign in or create an account with <strong>{preview.email}</strong> to accept this
-              invitation.
+          <div>
+            <p
+              style={{
+                fontSize: "13px",
+                color: "#6b7280",
+                textAlign: "center",
+                margin: "0 0 16px",
+                lineHeight: 1.5,
+              }}
+            >
+              Sign in or create an account with <strong style={{ color: "#111827" }}>{preview.email}</strong> to
+              accept this invitation.
             </p>
-            <div className="grid grid-cols-2 gap-3">
+            <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
               <Link
                 href={`/login?redirect=${encodeURIComponent(`/invitations/${token}`)}`}
-                className="py-3 px-4 rounded-xl border border-slate-700 hover:bg-slate-800 text-sm font-semibold text-center transition"
+                style={{
+                  flex: "1 1 140px",
+                  padding: "12px 16px",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  borderRadius: "8px",
+                  border: "1px solid #d1d5db",
+                  backgroundColor: "#ffffff",
+                  color: "#1f2937",
+                  textDecoration: "none",
+                  textAlign: "center",
+                }}
               >
                 Sign In
               </Link>
               <Link
-                href={`/get-started?email=${encodeURIComponent(preview.email || "")}`}
-                className="py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold text-center transition"
+                href={`/get-started?email=${encodeURIComponent(preview.email || "")}&redirect=${encodeURIComponent(`/invitations/${token}`)}`}
+                className="auth-btn-primary"
+                style={{
+                  flex: "1 1 140px",
+                  width: "auto",
+                  padding: "12px 16px",
+                  fontSize: "14px",
+                  textDecoration: "none",
+                  textAlign: "center",
+                }}
               >
                 Sign Up
               </Link>
@@ -265,6 +460,6 @@ export default function InvitationAcceptancePage({ params }) {
           </div>
         )}
       </div>
-    </div>
+    </AuthLayout>
   );
 }

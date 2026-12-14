@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import AuthLayout from "../../components/auth/AuthLayout";
@@ -67,6 +67,20 @@ export default function GetStartedComponent() {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [redirectTo, setRedirectTo] = useState("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const emailParam = params.get("email");
+    const redirectParam = params.get("redirect");
+    if (emailParam) {
+      setEmail(emailParam);
+    }
+    if (redirectParam && redirectParam.startsWith("/") && !redirectParam.startsWith("//")) {
+      setRedirectTo(redirectParam);
+    }
+  }, []);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -122,7 +136,10 @@ export default function GetStartedComponent() {
 
     try {
       await signup({ name, email, password });
-      router.push("/login?from=signup");
+      const loginUrl = redirectTo
+        ? `/login?from=signup&redirect=${encodeURIComponent(redirectTo)}`
+        : "/login?from=signup";
+      router.push(loginUrl);
     } catch (err) {
       setError(
         getErrorMessage(
